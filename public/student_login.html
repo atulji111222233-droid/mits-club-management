@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Login - College Club Portal</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:#12477d;
+}
+
+
+/* ================= BACKGROUND ADDED ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.55),
+            rgba(255,255,255,0.65)
+        ),
+        url("images/campus.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+
+/* ================= COLLEGE HEADER ================= */
+
+.college-header{
+
+    min-height:170px;
+
+    background:rgba(255,255,255,0.96);
+
+    display:flex;
+
+    align-items:center;
+
+    padding:15px 45px;
+
+}
+
+.mits-logo{
+
+    width:180px;
+    height:120px;
+
+    object-fit:contain;
+
+}
+
+.college-info{
+
+    flex:1;
+
+    margin-left:0;
+    text-align:center;
+
+}
+
+.college-info h1{
+
+    color:#173f8f;
+
+    font-size:20px;
+
+    margin-bottom:8px;
+
+}
+
+.college-info h3{
+
+    color:#e53333;
+
+    font-size:15px;
+
+    margin-bottom:7px;
+
+}
+
+.college-info p{
+
+    color:#239447;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+
+}
+
+.naac-text{
+
+    color:#df3030;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+.naac-logo{
+
+    width:230px;
+    height:190px;
+
+    object-fit:contain;
+
+}
+
+
+/* ================= LOGIN AREA ================= */
+
+.login-area{
+
+    min-height:calc(100vh - 170px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:50px 20px;
+
+}
+
+
+/* ================= LOGIN CARD ================= */
+
+.login-card{
+
+    width:450px;
+
+    max-width:100%;
+
+    background:rgba(255,255,255,0.95);
+
+    border:1px solid #c7e1f4;
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:
+        0 10px 35px rgba(0,70,130,0.25);
+
+    text-align:center;
+
+}
+
+
+/* ================= ICON ================= */
+
+.login-icon{
+
+    width:85px;
+
+    height:85px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:#dff2ff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:40px;
+
+}
+
+
+/* ================= HEADING ================= */
+
+.login-card h2{
+
+    color:#063f7c;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+.login-description{
+
+    color:#53779a;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+    margin-bottom:28px;
+
+}
+
+
+/* ================= INPUT ================= */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:18px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    height:58px;
+
+    border:2px solid #d4e6f3;
+
+    border-radius:10px;
+
+    padding:0 45px;
+
+    outline:none;
+
+    font-size:16px;
+
+}
+
+.input-box input:focus{
+
+    border-color:#087ee7;
+
+}
+
+.input-icon{
+
+    position:absolute;
+
+    left:16px;
+
+    top:18px;
+
+}
+
+.eye{
+
+    position:absolute;
+
+    right:16px;
+
+    top:18px;
+
+    cursor:pointer;
+
+}
+
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-button{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#087ee7;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+.login-button:hover{
+
+    background:#056bc5;
+
+}
+
+
+/* ================= FORGOT PASSWORD ================= */
+
+.forgot{
+
+    display:block;
+
+    margin:20px auto 0;
+
+    color:#0875cc;
+
+    background:none;
+
+    border:none;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.forgot:hover{
+
+    text-decoration:underline;
+
+}
+
+
+/* ================= RESET PASSWORD ================= */
+
+.reset-card{
+
+    display:none;
+
+    width:450px;
+
+    max-width:100%;
+
+    background:rgba(255,255,255,0.97);
+
+    border:1px solid #c7e1f4;
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:
+        0 10px 35px rgba(0,70,130,0.25);
+
+    text-align:center;
+
+}
+
+.reset-card h2{
+
+    color:#063f7c;
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+.reset-description{
+
+    color:#53779a;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+    margin-bottom:25px;
+
+}
+
+.reset-button{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#087ee7;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+.reset-button:hover{
+
+    background:#056bc5;
+
+}
+
+.back-login{
+
+    display:block;
+
+    margin-top:18px;
+
+    color:#0875cc;
+
+    background:none;
+
+    border:none;
+
+    width:100%;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .college-header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:20px;
+
+    }
+
+    .college-info{
+
+        margin:15px 0;
+
+    }
+
+    .mits-logo{
+
+        width:120px;
+
+        height:90px;
+
+    }
+
+    .naac-logo{
+
+        width:230px;
+
+        height:140px;
+
+    }
+
+    .college-info h1{
+
+        font-size:15px;
+
+    }
+
+    .college-info h3,
+    .college-info p,
+    .naac-text{
+
+        font-size:11px;
+
+    }
+
+    .login-area{
+
+        min-height:auto;
+
+        padding:40px 15px;
+
+    }
+
+    .login-card,
+    .reset-card{
+
+        padding:30px 22px;
+
+    }
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/config.js"></script></head>
+
+
+<body>
+
+
+<!-- ================= COLLEGE HEADER ================= -->
+
+<header class="college-header">
+
+
+    <img
+        src="images/mits-logo.jpeg"
+        class="mits-logo"
+        alt="MITS Logo"
+    >
+
+
+    <div class="college-info">
+
+        <h1>
+            MADHAV INSTITUTE OF TECHNOLOGY &amp; SCIENCE,
+            GWALIOR (M.P.), INDIA
+        </h1>
+
+        <h3>
+            Deemed to be University
+        </h3>
+
+        <p>
+            (Declared Under Distinct Category By Ministry Of Education,
+            Government Of India)
+        </p>
+
+        <div class="naac-text">
+            NAAC ACCREDITED WITH A++ GRADE
+        </div>
+
+    </div>
+
+
+    <img
+        src="images/naac.png"
+        class="naac-logo"
+        alt="NAAC"
+    >
+
+</header>
+
+
+
+<!-- ================= LOGIN AREA ================= -->
+
+<main class="login-area">
+
+
+    <!-- ================= LOGIN CARD ================= -->
+
+    <div class="login-card" id="loginCard">
+
+
+        <div class="login-icon">
+            🎓
+        </div>
+
+
+        <h2>
+            Student Login
+        </h2>
+
+
+        <p class="login-description">
+
+            Login to access the College Club Portal.
+
+        </p>
+
+
+        <!-- STUDENT ID -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+                ✉️
+            </span>
+
+            <input
+                type="text"
+                id="studentId"
+                placeholder="Student ID / Email ID"
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+                🔒
+            </span>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <span
+                class="eye"
+                onclick="showPassword()"
+            >
+                👁
+            </span>
+
+        </div>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <button
+            class="login-button"
+            onclick="login()"
+        >
+
+            Login →
+
+        </button>
+
+
+        <!-- FORGOT PASSWORD -->
+
+        <button
+            type="button"
+            class="forgot"
+            onclick="forgotPassword()"
+        >
+
+            Forgot Password?
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- ================= RESET PASSWORD CARD ================= -->
+
+    <div
+        class="reset-card"
+        id="resetCard"
+    >
+
+
+        <div class="login-icon">
+
+            🔑
+
+        </div>
+
+
+        <h2>
+
+            Forgot Password?
+
+        </h2>
+
+
+        <p class="reset-description">
+
+            Enter your Student ID or Email ID to reset
+            your password.
+
+        </p>
+
+
+        <!-- STUDENT ID -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+
+                ✉️
+
+            </span>
+
+            <input
+                type="text"
+                id="resetId"
+                placeholder="Student ID / Email ID"
+            >
+
+        </div>
+
+
+        <!-- OTP -->
+
+        <div
+            class="input-box"
+            id="otpBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+
+                🔢
+
+            </span>
+
+            <input
+                type="text"
+                id="otp"
+                placeholder="Enter OTP"
+            >
+
+        </div>
+
+
+        <!-- NEW PASSWORD -->
+
+        <div
+            class="input-box"
+            id="newPasswordBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+
+                🔒
+
+            </span>
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="New Password"
+            >
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div
+            class="input-box"
+            id="confirmPasswordBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+
+                🔒
+
+            </span>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm New Password"
+            >
+
+        </div>
+
+
+        <!-- RESET BUTTON -->
+
+        <button
+            class="reset-button"
+            id="resetButton"
+            onclick="sendOTP()"
+        >
+
+            Send OTP
+
+        </button>
+
+
+        <!-- BACK -->
+
+        <button
+            type="button"
+            class="back-login"
+            onclick="backToLogin()"
+        >
+
+            ← Back to Login
+
+        </button>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* ================= SHOW PASSWORD ================= */
+
+function showPassword(){
+
+    let password =
+        document.getElementById("password");
+
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }
+
+    else{
+
+        password.type = "password";
+
+    }
+
+}
+
+
+
+/* ================= LOGIN ================= */
+
+async function login(){
+    const idv=document.getElementById("studentId").value.trim(), pw=document.getElementById("password").value;
+    if(!idv||!pw){alert("Please enter Student ID and Password.");return;}
+    const btn=document.querySelector(".login-button"); if(btn) btn.disabled=true;
+    try{
+        let email=idv;
+        if(!idv.includes("@")){
+            const r=await sb.rpc("email_for_login",{p_login_id:idv});
+            if(r.error) throw r.error; if(!r.data) throw new Error("Invalid ID or password"); email=r.data;
+        }
+        const {data,error}=await sb.auth.signInWithPassword({email:email,password:pw});
+        if(error) throw new Error(error.message==="Invalid login credentials"?"Invalid ID or password":error.message);
+        const pr=await sb.from("profiles").select("role").eq("id",data.user.id).single();
+        if(pr.error||!pr.data){await sb.auth.signOut();throw new Error("Profile not found. Please contact the Main Admin.");}
+        if(("student"==="student")!==(pr.data.role==="student")){await sb.auth.signOut();throw new Error("Invalid ID or password");}
+        localStorage.setItem("lastRole",pr.data.role);
+        location.href={student:"/student.html",admin:"/admin.html",club_admin:"/clubadmin.html"}[pr.data.role];
+    }catch(e){ alert(e.message==="Failed to fetch"?"Cannot reach Supabase. Check internet / config.js":e.message); if(btn) btn.disabled=false; }
+}
+
+/* ================= OPEN FORGOT PASSWORD ================= */
+
+function forgotPassword(){
+    alert("To reset your password, contact the Main Admin of the Club Portal. After logging in you can change it from My Profile.");
+}
+
+function sendOTP(){
+
+    let resetId =
+        document.getElementById("resetId").value.trim();
+
+
+    if(resetId === ""){
+
+        alert(
+            "Please enter your Student ID or Email ID."
+        );
+
+        return;
+
+    }
+
+
+    /*
+    DEMO OTP
+
+    Real OTP will require backend/email service.
+    */
+
+    alert(
+        "Demo OTP generated: 123456"
+    );
+
+
+    document.getElementById("otpBox").style.display =
+        "block";
+
+
+    document.getElementById("resetButton").innerText =
+        "Verify OTP";
+
+
+    document.getElementById("resetButton").onclick =
+        verifyOTP;
+
+}
+
+
+
+/* ================= VERIFY OTP ================= */
+
+function verifyOTP(){
+
+    let otp =
+        document.getElementById("otp").value.trim();
+
+
+    if(otp === ""){
+
+        alert(
+            "Please enter OTP."
+        );
+
+        return;
+
+    }
+
+
+    if(otp !== "123456"){
+
+        alert(
+            "Incorrect OTP. Please try again."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "OTP verified successfully."
+    );
+
+
+    document.getElementById("newPasswordBox").style.display =
+        "block";
+
+
+    document.getElementById("confirmPasswordBox").style.display =
+        "block";
+
+
+    document.getElementById("resetButton").innerText =
+        "Reset Password";
+
+
+    document.getElementById("resetButton").onclick =
+        resetPassword;
+
+}
+
+
+
+/* ================= RESET PASSWORD ================= */
+
+function resetPassword(){
+
+    let newPassword =
+        document.getElementById("newPassword").value;
+
+    let confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    if(newPassword === "" || confirmPassword === ""){
+
+        alert(
+            "Please enter both password fields."
+        );
+
+        return;
+
+    }
+
+
+    if(newPassword !== confirmPassword){
+
+        alert(
+            "Passwords do not match."
+        );
+
+        return;
+
+    }
+
+
+    if(newPassword.length < 6){
+
+        alert(
+            "Password must contain at least 6 characters."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Password reset successfully!"
+    );
+
+
+    backToLogin();
+
+}
+
+
+
+/* ================= BACK TO LOGIN ================= */
+
+function backToLogin(){
+
+    document.getElementById("resetCard").style.display =
+        "none";
+
+    document.getElementById("loginCard").style.display =
+        "block";
+
+
+    /* Clear reset fields */
+
+    document.getElementById("resetId").value = "";
+
+    document.getElementById("otp").value = "";
+
+    document.getElementById("newPassword").value = "";
+
+    document.getElementById("confirmPassword").value = "";
+
+
+    document.getElementById("otpBox").style.display =
+        "none";
+
+    document.getElementById("newPasswordBox").style.display =
+        "none";
+
+    document.getElementById("confirmPasswordBox").style.display =
+        "none";
+
+
+    document.getElementById("resetButton").innerText =
+        "Send OTP";
+
+    document.getElementById("resetButton").onclick =
+        sendOTP;
+
+}
+
+</script>
+
+
+
+<!-- =====================================================================
+     PREMIUM JAVASCRIPT EFFECTS (ADDED)
+     Everything above this line is your original code, unchanged.
+     This block only adds effects. It wraps your existing functions
+     without replacing their logic, and it does nothing at all when the
+     visitor has "reduce motion" turned on.
+     ===================================================================== -->
+
+<script>
+(function () {
+    "use strict";
+
+    var root = document.documentElement;
+    var loginCard, resetCard;
+
+    try {
+
+        /* ---------- Accessibility: respect reduced motion ---------- */
+        if (window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+        }
+
+        var doc = document;
+        var fine = window.matchMedia &&
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var canAnimate = typeof Element.prototype.animate === "function";
+        var EASE = "cubic-bezier(.22,1,.36,1)";
+        var SPRING = "cubic-bezier(.34,1.56,.64,1)";
+
+        function $(s, c) { return (c || doc).querySelector(s); }
+        function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+        function visible(el) { return !!el && el.getClientRects().length > 0; }
+        function anim(el, frames, opts) {
+            if (!canAnimate || !el) { return null; }
+            try { return el.animate(frames, opts); } catch (e) { return null; }
+        }
+
+        loginCard = doc.getElementById("loginCard");
+        resetCard = doc.getElementById("resetCard");
+        var resetButton = doc.getElementById("resetButton");
+        var header = $(".college-header");
+        var loginArea = $(".login-area");
+
+
+        /* ---------- Hide things briefly so entrance animations start clean ---------- */
+        root.classList.add("fx-prep");
+        if (loginCard) { loginCard.style.opacity = "0"; }
+
+
+        /* ---------- Effect styles (injected by JS; your own CSS is untouched) ---------- */
+        var css = [
+            "html{scroll-behavior:smooth}",
+            "html.fx-prep .college-header > *{opacity:0}",
+
+            /* background depth (moved by mouse + scroll) */
+            "body::before{transform:translate3d(var(--fx-bgx,0px),var(--fx-bgy,0px),0) scale(1.06);will-change:transform}",
+
+            /* 3D cards */
+            ".login-card,.reset-card{position:relative;transform-style:preserve-3d;will-change:transform;transition:box-shadow .5s ease}",
+            ".login-card::after,.reset-card::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s ease;transform:translateZ(1px);background:radial-gradient(circle at var(--fx-gx,50%) var(--fx-gy,50%),rgba(8,126,231,.16),rgba(8,126,231,0) 58%)}",
+            ".login-card.fx-hot::after,.reset-card.fx-hot::after{opacity:1}",
+            ".login-card.fx-hot,.reset-card.fx-hot{box-shadow:0 10px 35px rgba(0,70,130,.25),0 26px 70px rgba(8,126,231,.22)}",
+            ".login-card .login-icon,.reset-card .login-icon{transform:translateZ(calc(var(--fx-depth,0) * 38px))}",
+            ".login-card h2,.reset-card h2{transform:translateZ(calc(var(--fx-depth,0) * 22px))}",
+            ".login-card .login-description,.reset-card .reset-description{transform:translateZ(calc(var(--fx-depth,0) * 12px))}",
+
+            /* header logos */
+            ".mits-logo,.naac-logo{transition:filter .5s ease;will-change:transform}",
+            ".mits-logo:hover,.naac-logo:hover{filter:drop-shadow(0 10px 16px rgba(0,70,130,.28))}",
+            ".college-info{will-change:transform}",
+
+            /* inputs */
+            ".input-box input{transition:border-color .25s ease,box-shadow .35s ease,transform .35s " + EASE + "}",
+            ".input-box input:hover{border-color:#a9d1ee}",
+            ".input-box input:focus{border-color:#087ee7;box-shadow:0 0 0 4px rgba(8,126,231,.13),0 10px 26px rgba(8,126,231,.16);transform:translateY(-2px)}",
+            ".input-icon,.eye{transition:translate .35s " + EASE + ",scale .35s " + EASE + "}",
+            ".input-box:focus-within .input-icon{translate:0 -2px;scale:1.18}",
+            ".input-box:focus-within .eye{translate:0 -2px}",
+
+            /* buttons */
+            ".login-button.fx,.reset-button.fx{box-shadow:0 8px 20px rgba(8,126,231,.28);transition:box-shadow .35s ease,background-color .25s ease;will-change:transform}",
+            ".login-button.fx:hover,.reset-button.fx:hover{box-shadow:0 14px 30px rgba(8,126,231,.42);background-image:radial-gradient(circle at var(--fx-mx,50%) var(--fx-my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 60%)}",
+            ".forgot.fx,.back-login.fx{will-change:transform;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:50% 100%;background-size:0% 2px;transition:background-size .4s " + EASE + "}",
+            ".forgot.fx:hover{text-decoration:none;background-size:78% 2px}",
+            ".back-login.fx:hover{text-decoration:none;background-size:34% 2px}",
+            ".eye.fx{will-change:transform}",
+
+            /* cursor effects */
+            ".fx-ring{position:fixed;top:0;left:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(8,126,231,.55);border-radius:50%;pointer-events:none;z-index:9999;opacity:0;transition:opacity .3s ease,background-color .3s ease,border-color .3s ease;will-change:transform}",
+            ".fx-ring.fx-on{opacity:1}",
+            ".fx-ring.fx-link{background-color:rgba(8,126,231,.10);border-color:rgba(8,126,231,.85)}",
+            ".fx-spot{position:fixed;top:0;left:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .6s ease;background:radial-gradient(circle,rgba(8,126,231,.20),rgba(8,126,231,0) 62%);will-change:transform}",
+            ".fx-spot.fx-on{opacity:1}",
+            ".fx-burst{position:fixed;top:0;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(8,126,231,.6);pointer-events:none;z-index:9999}",
+
+            /* scroll progress */
+            ".fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#087ee7,#4cc2ff);z-index:9998;pointer-events:none;opacity:0;transition:opacity .3s ease}"
+        ].join("\n");
+
+        var styleEl = doc.createElement("style");
+        styleEl.id = "fx-styles";
+        styleEl.appendChild(doc.createTextNode(css));
+        doc.head.appendChild(styleEl);
+
+
+        /* ---------- Page entrance ---------- */
+        if (header) {
+            Array.prototype.slice.call(header.children).forEach(function (el, i) {
+                var isImg = el.tagName === "IMG";
+                anim(el, [
+                    { opacity: 0, translate: "0 -22px", scale: isImg ? "0.88" : "1" },
+                    { opacity: 1, translate: "0 0", scale: "1" }
+                ], { duration: 900, delay: 80 + i * 140, easing: EASE, fill: "backwards" });
+            });
+
+            $$(".college-info > *").forEach(function (el, i) {
+                anim(el, [
+                    { opacity: 0, translate: "0 14px" },
+                    { opacity: 1, translate: "0 0" }
+                ], { duration: 800, delay: 350 + i * 110, easing: EASE, fill: "backwards" });
+            });
+        }
+        root.classList.remove("fx-prep");
+
+
+        /* ---------- Floating animations ---------- */
+        var mitsLogo = $(".mits-logo");
+        var naacLogo = $(".naac-logo");
+        anim(mitsLogo, [{ translate: "0 0" }, { translate: "0 -6px" }],
+            { duration: 4200, delay: 1500, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
+        anim(naacLogo, [{ translate: "0 0" }, { translate: "0 -5px" }],
+            { duration: 5000, delay: 1700, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
+
+        $$(".login-icon").forEach(function (icon, i) {
+            anim(icon, [{ translate: "0 0" }, { translate: "0 -7px" }],
+                { duration: 3200 + i * 400, delay: 1600, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
+            anim(icon, [
+                { boxShadow: "0 0 0 0 rgba(8,126,231,.28)" },
+                { boxShadow: "0 0 0 16px rgba(8,126,231,0)" }
+            ], { duration: 2800, delay: 1800, iterations: Infinity, easing: "ease-out" });
+        });
+
+
+        /* ---------- Card reveal (entrance + staggered children) ---------- */
+        function revealCard(card, delay) {
+            if (!card) { return; }
+            delay = delay || 0;
+            card.style.opacity = "";
+            anim(card, [
+                { opacity: 0, translate: "0 46px", scale: ".94" },
+                { opacity: 1, translate: "0 0", scale: "1" }
+            ], { duration: 1000, delay: delay, easing: EASE, fill: "backwards" });
+
+            Array.prototype.slice.call(card.children).forEach(function (el, i) {
+                var isIcon = el.classList.contains("login-icon");
+                anim(el, [
+                    { opacity: 0, translate: isIcon ? "0 0" : "0 20px", scale: isIcon ? ".4" : "1" },
+                    { opacity: 1, translate: "0 0", scale: "1" }
+                ], { duration: 720, delay: delay + 240 + i * 70, easing: isIcon ? SPRING : EASE, fill: "backwards" });
+            });
+        }
+
+        function revealField(el) {
+            anim(el, [
+                { opacity: 0, translate: "0 -12px", scale: ".98" },
+                { opacity: 1, translate: "0 0", scale: "1" }
+            ], { duration: 600, easing: EASE });
+        }
+
+        function shake(el) {
+            anim(el, [
+                { translate: "0 0" }, { translate: "-9px 0" }, { translate: "8px 0" },
+                { translate: "-6px 0" }, { translate: "4px 0" }, { translate: "0 0" }
+            ], { duration: 480, easing: "ease-out" });
+        }
+
+        var startedAt = performance.now();
+        var revealedLogin = false;
+        function revealLoginOnce() {
+            if (revealedLogin) { return; }
+            revealedLogin = true;
+            revealCard(loginCard, performance.now() - startedAt < 2500 ? 380 : 0);
+        }
+
+        if ("IntersectionObserver" in window && loginCard) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) { revealLoginOnce(); io.disconnect(); }
+                });
+            }, { threshold: 0.12 });
+            io.observe(loginCard);
+        } else {
+            revealLoginOnce();
+        }
+
+        /* Safety net: never leave anything hidden */
+        setTimeout(function () {
+            root.classList.remove("fx-prep");
+            if (loginCard && loginCard.style.opacity === "0") { revealLoginOnce(); }
+        }, 4000);
+
+
+        /* ---------- Smooth transitions between sections / steps ---------- */
+        if ("MutationObserver" in window) {
+            var lastDisplay = new WeakMap();
+            var watched = ["loginCard", "resetCard", "otpBox", "newPasswordBox", "confirmPasswordBox"]
+                .map(function (id) { return doc.getElementById(id); })
+                .filter(Boolean);
+
+            var mo = new MutationObserver(function (list) {
+                list.forEach(function (m) {
+                    var el = m.target;
+                    var d = el.style.display;
+                    if (d === lastDisplay.get(el)) { return; }
+                    var prev = lastDisplay.get(el);
+                    lastDisplay.set(el, d);
+                    if (d === "block" && prev !== "block") {
+                        if (el === loginCard || el === resetCard) {
+                            if (el === loginCard) { revealedLogin = true; }
+                            revealCard(el, 60);
+                        } else {
+                            revealField(el);
+                        }
+                    }
+                });
+            });
+            watched.forEach(function (el) {
+                lastDisplay.set(el, el.style.display);
+                mo.observe(el, { attributes: true, attributeFilter: ["style"] });
+            });
+
+            /* Button label change (Send OTP -> Verify OTP -> Reset Password) */
+            if (resetButton) {
+                new MutationObserver(function () {
+                    anim(resetButton, [
+                        { scale: ".96", opacity: ".6" },
+                        { scale: "1", opacity: "1" }
+                    ], { duration: 420, easing: EASE });
+                }).observe(resetButton, { childList: true, characterData: true, subtree: true });
+            }
+        }
+
+
+        /* ---------- Feedback effects layered on your existing functions ---------- */
+        function wrap(name, after) {
+            var original = window[name];
+            if (typeof original !== "function") { return; }
+            window[name] = function () {
+                var result = original.apply(this, arguments);
+                try { after.apply(this, arguments); } catch (e) { /* effects never break logic */ }
+                return result;
+            };
+        }
+
+        wrap("login", function () {
+            var id = doc.getElementById("studentId");
+            var pw = doc.getElementById("password");
+            var bad = false;
+            if (id && id.value.trim() === "") { shake(id.parentNode); bad = true; }
+            if (pw && pw.value.trim() === "") { shake(pw.parentNode); bad = true; }
+            if (bad) { shake(loginCard); }
+            else {
+                anim($(".login-button"), [{ scale: ".97" }, { scale: "1.03" }, { scale: "1" }],
+                    { duration: 450, easing: EASE });
+            }
+        });
+
+        wrap("sendOTP", function () {
+            var rid = doc.getElementById("resetId");
+            if (rid && rid.value.trim() === "") { shake(rid.parentNode); shake(resetCard); }
+        });
+
+        wrap("verifyOTP", function () {
+            var otpBox = doc.getElementById("otpBox");
+            var npBox = doc.getElementById("newPasswordBox");
+            if (otpBox && npBox && otpBox.style.display === "block" && npBox.style.display !== "block") {
+                shake(otpBox); shake(resetCard);
+            }
+        });
+
+        wrap("resetPassword", function () {
+            if (resetCard && resetCard.style.display === "block") { shake(resetCard); }
+        });
+
+        var eye = $(".eye");
+        if (eye) {
+            eye.addEventListener("click", function () {
+                anim(eye, [
+                    { rotate: "0deg", scale: "1" },
+                    { rotate: "180deg", scale: "1.25" },
+                    { rotate: "360deg", scale: "1" }
+                ], { duration: 460, easing: EASE });
+            });
+        }
+
+
+        /* ---------- Interaction engine: 3D mouse, parallax, magnetic, cursor ---------- */
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var mouse = { x: 0, y: 0, nx: 0, ny: 0, has: false };
+        var pm = { x: 0, y: 0 };                 /* smoothed normalised pointer */
+        var scrollTarget = window.pageYOffset || 0;
+        var sc = { y: scrollTarget };            /* smoothed scroll */
+        var hoverCard = null, cardPX = .5, cardPY = .5;
+        var linkHover = false, textHover = false, pressed = false;
+        var raf = 0, last = 0;
+
+        var progress = doc.createElement("div");
+        progress.className = "fx-progress";
+        body_append(progress);
+
+        var ring = null, spot = null;
+        var ringS = { x: 0, y: 0, s: 1 }, spotS = { x: 0, y: 0 };
+        if (fine) {
+            ring = doc.createElement("div"); ring.className = "fx-ring";
+            spot = doc.createElement("div"); spot.className = "fx-spot";
+            body_append(spot);
+            body_append(ring);
+        }
+
+        function body_append(el) { doc.body.appendChild(el); }
+
+        /* Cards */
+        var cards = [loginCard, resetCard].filter(Boolean).map(function (el) {
+            return { el: el, rx: 0, ry: 0, depth: 0, gx: 50, gy: 50, hot: false, on: false };
+        });
+
+        /* Header parallax layers */
+        var layers = [
+            { el: mitsLogo, mx: -10, my: -6, sy: .10, rot: 9, last: "" },
+            { el: naacLogo, mx: 10, my: -6, sy: .10, rot: 9, last: "" },
+            { el: $(".college-info"), mx: -4, my: -3, sy: .05, rot: 0, last: "" }
+        ].filter(function (l) { return l.el; });
+
+        /* Magnetic elements */
+        var magSel = ".login-button,.reset-button,.forgot,.back-login,.eye";
+        var mags = $$(magSel).map(function (el) {
+            el.classList.add("fx");
+            var strength = el.classList.contains("eye") ? .4 :
+                (el.classList.contains("forgot") || el.classList.contains("back-login")) ? .22 : .26;
+            return { el: el, x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1, strength: strength, press: false, on: false };
+        });
+
+        function kick() {
+            if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        }
+
+        function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+        function tick(now) {
+            raf = 0;
+            var dt = clamp(now - last, 1, 48);
+            last = now;
+            var busy = false;
+
+            var kMain = 1 - Math.exp(-dt * 0.012);
+            var kSlow = 1 - Math.exp(-dt * 0.006);
+            var kRing = 1 - Math.exp(-dt * 0.022);
+            var kSpot = 1 - Math.exp(-dt * 0.0045);
+            var kMag = 1 - Math.exp(-dt * 0.014);
+
+            /* smooth pointer + scroll */
+            pm.x += (mouse.nx - pm.x) * kSlow;
+            pm.y += (mouse.ny - pm.y) * kSlow;
+            sc.y += (scrollTarget - sc.y) * kSlow;
+            if (Math.abs(mouse.nx - pm.x) > .0008 || Math.abs(mouse.ny - pm.y) > .0008 ||
+                Math.abs(scrollTarget - sc.y) > .05) { busy = true; }
+
+            /* background depth */
+            var amp = Math.min(14, vw * 0.018);
+            var scrollShift = clamp(-sc.y * .04, -vh * .012, vh * .012);
+            root.style.setProperty("--fx-bgx", (-pm.x * amp).toFixed(2) + "px");
+            root.style.setProperty("--fx-bgy", (-pm.y * amp * .8 + scrollShift).toFixed(2) + "px");
+
+            /* header parallax */
+            layers.forEach(function (l) {
+                var x = pm.x * l.mx;
+                var y = pm.y * l.my + sc.y * l.sy;
+                var t = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)";
+                if (l.rot) {
+                    t += " perspective(700px) rotateY(" + (pm.x * l.rot).toFixed(2) +
+                         "deg) rotateX(" + (-pm.y * l.rot * .7).toFixed(2) + "deg)";
+                }
+                if (t !== l.last) { l.el.style.transform = t; l.last = t; }
+            });
+
+            /* login area scroll depth */
+            if (loginArea) {
+                var ly = -sc.y * .035;
+                loginArea.style.transform = Math.abs(ly) > .05 ? "translate3d(0," + ly.toFixed(2) + "px,0)" : "";
+            }
+
+            /* 3D tilt on cards */
+            cards.forEach(function (c) {
+                if (!visible(c.el)) { c.rx = c.ry = c.depth = 0; if (c.on) { c.el.style.transform = ""; c.on = false; } return; }
+                var isHover = hoverCard === c.el;
+                var trx, tr_y, tdepth, tgx, tgy;
+                if (isHover) {
+                    trx = (cardPY - .5) * 2 * 8;
+                    tr_y = (.5 - cardPX) * 2 * 8;
+                    tdepth = 1; tgx = cardPX * 100; tgy = cardPY * 100;
+                } else {
+                    trx = pm.y * 2.2; tr_y = -pm.x * 3;
+                    tdepth = 0; tgx = 50; tgy = 50;
+                }
+                if (!fine) { trx = tr_y = tdepth = 0; }
+
+                c.rx += (trx - c.rx) * kMain;
+                c.ry += (tr_y - c.ry) * kMain;
+                c.depth += (tdepth - c.depth) * kSlow;
+                c.gx += (tgx - c.gx) * kMain;
+                c.gy += (tgy - c.gy) * kMain;
+
+                if (Math.abs(trx - c.rx) > .01 || Math.abs(tr_y - c.ry) > .01 ||
+                    Math.abs(tdepth - c.depth) > .005) { busy = true; }
+
+                if (isHover !== c.hot) { c.hot = isHover; c.el.classList.toggle("fx-hot", isHover); }
+
+                var active = Math.abs(c.rx) > .01 || Math.abs(c.ry) > .01 || c.depth > .005;
+                if (active) {
+                    c.el.style.transform = "perspective(1100px) rotateX(" + c.rx.toFixed(2) +
+                        "deg) rotateY(" + c.ry.toFixed(2) + "deg) translateZ(" + (c.depth * 14).toFixed(1) + "px)";
+                    c.el.style.setProperty("--fx-depth", c.depth.toFixed(3));
+                    c.el.style.setProperty("--fx-gx", c.gx.toFixed(1) + "%");
+                    c.el.style.setProperty("--fx-gy", c.gy.toFixed(1) + "%");
+                    c.on = true;
+                } else if (c.on) {
+                    c.el.style.transform = "";
+                    c.el.style.setProperty("--fx-depth", "0");
+                    c.on = false;
+                }
+            });
+
+            /* magnetic buttons / links */
+            mags.forEach(function (m) {
+                m.x += (m.tx - m.x) * kMag;
+                m.y += (m.ty - m.y) * kMag;
+                var targetS = m.press ? .96 : m.ts;
+                m.s += (targetS - m.s) * kMag;
+
+                var moving = Math.abs(m.tx - m.x) > .05 || Math.abs(m.ty - m.y) > .05 ||
+                             Math.abs(targetS - m.s) > .002;
+                if (moving) { busy = true; }
+
+                var rest = Math.abs(m.x) < .05 && Math.abs(m.y) < .05 && Math.abs(m.s - 1) < .002;
+                if (rest && !moving) {
+                    if (m.on) { m.el.style.transform = ""; m.on = false; }
+                } else {
+                    m.el.style.transform = "translate3d(" + m.x.toFixed(2) + "px," + m.y.toFixed(2) +
+                        "px,0) scale(" + m.s.toFixed(3) + ")";
+                    m.on = true;
+                }
+            });
+
+            /* cursor ring + spotlight */
+            if (ring && mouse.has) {
+                ringS.x += (mouse.x - ringS.x) * kRing;
+                ringS.y += (mouse.y - ringS.y) * kRing;
+                var ts = pressed ? .72 : (linkHover ? 1.75 : (textHover ? .55 : 1));
+                ringS.s += (ts - ringS.s) * kRing;
+                ring.style.transform = "translate3d(" + ringS.x.toFixed(1) + "px," + ringS.y.toFixed(1) +
+                    "px,0) scale(" + ringS.s.toFixed(3) + ")";
+
+                spotS.x += (mouse.x - spotS.x) * kSpot;
+                spotS.y += (mouse.y - spotS.y) * kSpot;
+                spot.style.transform = "translate3d(" + spotS.x.toFixed(1) + "px," + spotS.y.toFixed(1) + "px,0)";
+
+                if (Math.abs(mouse.x - ringS.x) > .3 || Math.abs(mouse.y - ringS.y) > .3 ||
+                    Math.abs(ts - ringS.s) > .003 || Math.abs(mouse.x - spotS.x) > .5 ||
+                    Math.abs(mouse.y - spotS.y) > .5) { busy = true; }
+            }
+
+            /* scroll progress bar */
+            var range = Math.max(0, doc.documentElement.scrollHeight - vh);
+            if (range > 4) {
+                progress.style.opacity = "1";
+                progress.style.transform = "scaleX(" + clamp(sc.y / range, 0, 1).toFixed(4) + ")";
+            } else {
+                progress.style.opacity = "0";
+            }
+
+            if (busy) { raf = requestAnimationFrame(tick); }
+        }
+
+
+        /* ---------- Event wiring ---------- */
+        function onMove(e) {
+            if (e.pointerType === "touch") { return; }
+            mouse.x = e.clientX; mouse.y = e.clientY;
+            mouse.nx = (e.clientX / vw - .5) * 2;
+            mouse.ny = (e.clientY / vh - .5) * 2;
+
+            if (!mouse.has) {
+                mouse.has = true;
+                ringS.x = spotS.x = e.clientX;
+                ringS.y = spotS.y = e.clientY;
+                if (ring) { ring.classList.add("fx-on"); spot.classList.add("fx-on"); }
+            }
+
+            var t = e.target;
+            var c = t && t.closest ? t.closest(".login-card,.reset-card") : null;
+            hoverCard = c;
+            if (c) {
+                var r = c.getBoundingClientRect();
+                cardPX = clamp((e.clientX - r.left) / r.width, 0, 1);
+                cardPY = clamp((e.clientY - r.top) / r.height, 0, 1);
+            }
+
+            var newLink = !!(t && t.closest && t.closest("button,a,.eye,[onclick]"));
+            var newText = !!(t && t.closest && t.closest("input"));
+            if (newLink !== linkHover) {
+                linkHover = newLink;
+                if (ring) { ring.classList.toggle("fx-link", linkHover); }
+            }
+            textHover = newText;
+
+            /* magnetic pull */
+            mags.forEach(function (m) {
+                if (!visible(m.el)) { m.tx = m.ty = 0; m.ts = 1; return; }
+                var r2 = m.el.getBoundingClientRect();
+                var cx = r2.left + r2.width / 2 - m.x;
+                var cy = r2.top + r2.height / 2 - m.y;
+                var dx = e.clientX - cx, dy = e.clientY - cy;
+                var pad = 34;
+                var inside = Math.abs(dx) < r2.width / 2 + pad && Math.abs(dy) < r2.height / 2 + pad;
+                if (inside) {
+                    m.tx = clamp(dx * m.strength, -12, 12);
+                    m.ty = clamp(dy * m.strength, -9, 9);
+                    m.ts = 1.03;
+                    var hovered = t && t.closest && t.closest(magSel) === m.el;
+                    if (hovered) {
+                        m.el.style.setProperty("--fx-mx", ((e.clientX - r2.left + m.x) / r2.width * 100).toFixed(1) + "%");
+                        m.el.style.setProperty("--fx-my", ((e.clientY - r2.top + m.y) / r2.height * 100).toFixed(1) + "%");
+                    }
+                } else {
+                    m.tx = 0; m.ty = 0; m.ts = 1;
+                }
+            });
+
+            kick();
+        }
+
+        function onLeave() {
+            mouse.nx = 0; mouse.ny = 0; mouse.has = false;
+            hoverCard = null; linkHover = false; textHover = false;
+            if (ring) { ring.classList.remove("fx-on", "fx-link"); spot.classList.remove("fx-on"); }
+            mags.forEach(function (m) { m.tx = 0; m.ty = 0; m.ts = 1; });
+            kick();
+        }
+
+        function burst(x, y) {
+            var b = doc.createElement("div");
+            b.className = "fx-burst";
+            b.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            doc.body.appendChild(b);
+            var a = anim(b, [
+                { opacity: .9, scale: "1" },
+                { opacity: 0, scale: "5" }
+            ], { duration: 560, easing: "ease-out" });
+            if (a) { a.onfinish = function () { if (b.parentNode) { b.parentNode.removeChild(b); } }; }
+            else { setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } }, 600); }
+        }
+
+        function onDown(e) {
+            pressed = true;
+            var t = e.target;
+            mags.forEach(function (m) {
+                m.press = !!(t && t.closest && t.closest(magSel) === m.el);
+            });
+            burst(e.clientX, e.clientY);
+            kick();
+        }
+
+        function onUp() {
+            pressed = false;
+            mags.forEach(function (m) { m.press = false; });
+            kick();
+        }
+
+        if (fine) {
+            doc.addEventListener("pointermove", onMove, { passive: true });
+            root.addEventListener("mouseleave", onLeave);
+        }
+        doc.addEventListener("pointerdown", onDown, { passive: true });
+        doc.addEventListener("pointerup", onUp, { passive: true });
+        doc.addEventListener("pointercancel", onUp, { passive: true });
+
+        window.addEventListener("scroll", function () {
+            scrollTarget = window.pageYOffset || 0;
+            kick();
+        }, { passive: true });
+
+        window.addEventListener("resize", function () {
+            vw = window.innerWidth; vh = window.innerHeight;
+            kick();
+        }, { passive: true });
+
+        kick();
+
+    } catch (err) {
+        /* If anything fails, make sure the original page stays fully visible and usable */
+        root.classList.remove("fx-prep");
+        if (loginCard) { loginCard.style.opacity = ""; }
+        if (window.console && console.warn) { console.warn("Premium effects disabled:", err); }
+    }
+})();
+</script>
+
+
+<script>document.getElementById("loginCard").insertAdjacentHTML("beforeend",'<p style="text-align:center;margin:14px 0 4px;font-size:14px"><a href="register.html" style="color:#f5b335">New student? Create an account</a></p>');</script>
+</body>
+
+</html>

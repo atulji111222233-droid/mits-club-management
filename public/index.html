@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College Club Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #123f7a;
+
+            background:
+                linear-gradient(
+                    rgba(230, 245, 255, 0.65),
+                    rgba(255, 255, 255, 0.70)
+                ),
+                url("images/campus.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* HEADER */
+
+        header {
+            background: rgba(255, 255, 255, 0.90);
+            text-align: center;
+            padding: 18px;
+            position: relative;
+            min-height: 130px;
+        }
+
+        /* MITS LOGO - TOP LEFT CORNER */
+
+        .mits-logo {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            width: 180px;
+            height: auto;
+            z-index: 10;
+        }
+
+        header h2 {
+            color: #111d94;
+        }
+
+        header h3 {
+            color: #14258f;
+            margin-top: 5px;
+        }
+
+        .red {
+            color: #e3342f;
+            font-weight: bold;
+            margin-top: 6px;
+        }
+
+        .green {
+            color: #298c3b;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .naac {
+            color: #e3342f;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            min-height: 60px;
+            background: rgba(7, 84, 155, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe600;
+        }
+
+        /* MAIN */
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            text-align: center;
+            padding: 60px 20px 100px;
+        }
+
+        .small-title {
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: 50px;
+            color: #0759aa;
+            margin-top: 20px;
+            text-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .subtitle {
+            margin-top: 18px;
+            font-size: 19px;
+            color: #526b89;
+        }
+
+        /* CARDS */
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 390px;
+            background: rgba(255,255,255,0.90);
+            border: 1px solid #b7d5ef;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .student-icon {
+            background: #ccecff;
+        }
+
+        .admin-icon {
+            background: #7038d8;
+            color: white;
+        }
+
+        .card h2 {
+            margin-top: 18px;
+            font-size: 28px;
+        }
+
+        .card p {
+            margin-top: 12px;
+            color: #5c6f89;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: block;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .student-btn {
+            background: #0874e8;
+        }
+
+        .admin-btn {
+            background: #7038d8;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* CONTENT SECTIONS */
+
+        .section {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 40px 25px;
+            background: rgba(255,255,255,0.90);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .section h2 {
+            color: #0759aa;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            color: #526b89;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: rgba(8, 79, 145, 0.95);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .socials {
+            margin-top: 15px;
+        }
+
+        .socials a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            border-radius: 50%;
+            background: white;
+            color: #084f91;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .socials a:hover {
+            transform: scale(1.1);
+        }
+
+        /* MOBILE */
+
+        @media(max-width:700px) {
+            header {
+                padding: 15px;
+                padding-top: 100px;
+            }
+
+            .mits-logo {
+                top: 10px;
+                left: 10px;
+                width: 150px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            header h3 {
+                font-size: 14px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <!-- MITS LOGO -->
+
+    <img src="images/mits-logo.jpeg"
+         alt="MITS Logo"
+         class="mits-logo">
+
+    <h2>
+        माधव प्रौद्योगिकी एवं विज्ञान संस्थान, ग्वालियर (म.प्र.), भारत
+    </h2>
+
+    <h3>
+        MADHAV INSTITUTE OF TECHNOLOGY & SCIENCE, GWALIOR
+    </h3>
+
+    <div class="red">
+        Deemed to be University
+    </div>
+
+    <div class="green">
+        Declared Under Distinct Category By Ministry Of Education,
+        Government Of India
+    </div>
+
+    <div class="naac">
+        NAAC ACCREDITED WITH A++ GRADE
+    </div>
+
+</header>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        👥 College Club Portal
+    </div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#events">Events</a>
+        <a href="#about">About</a>
+    </div>
+
+</nav>
+
+<!-- HOME -->
+
+<main id="home">
+
+    <div class="small-title">
+        MADHAV INSTITUTE OF TECHNOLOGY & SCIENCE, GWALIOR
+    </div>
+
+    <h1>
+        Welcome to<br>
+        College Club Portal
+    </h1>
+
+    <div class="subtitle">
+        Explore Clubs • Join Events •
+        Be a part of something bigger
+    </div>
+
+    <div class="cards">
+
+        <!-- STUDENT LOGIN -->
+
+        <div class="card">
+
+            <div class="icon student-icon">
+                🎓
+            </div>
+
+            <h2>Student Login</h2>
+
+            <p>
+                View clubs, explore events,
+                join your favorite clubs and more.
+            </p>
+
+            <a href="student_login.html"
+               class="btn student-btn">
+                Login as Student →
+            </a>
+
+        </div>
+
+        <!-- ADMIN LOGIN -->
+
+        <div class="card">
+
+            <div class="icon admin-icon">
+                🛡
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p>
+                Manage clubs, events, fees
+                and keep the portal updated.
+            </p>
+
+            <a href="admin_login.html"
+               class="btn admin-btn">
+                Login as Admin →
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- CLUBS -->
+
+<section class="section" id="clubs">
+
+    <h2>Our Clubs</h2>
+
+    <p>
+        Explore different college clubs and discover
+        opportunities to learn, participate and grow.
+    </p>
+
+</section>
+
+<!-- EVENTS -->
+
+<section class="section" id="events">
+
+    <h2>Upcoming Events</h2>
+
+    <p>
+        Stay updated with college events, competitions,
+        workshops and other activities.
+    </p>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <h2>About College Club Portal</h2>
+
+    <p>
+        College Club Portal is designed to help students
+        explore clubs, participate in events and connect
+        with different activities of the institute.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <b>WORK IS WORSHIP</b>
+
+    <p>
+        Madhav Institute of Technology &
+        Science, Gwalior
+    </p>
+
+    <div class="socials">
+
+        <a href="https://www.youtube.com/"
+           target="_blank" rel="noopener noreferrer">
+            ▶
+        </a>
+
+        <a href="https://www.instagram.com/"
+           target="_blank" rel="noopener noreferrer">
+            ◎
+        </a>
+
+        <a href="https://x.com/"
+           target="_blank" rel="noopener noreferrer">
+            𝕏
+        </a>
+
+    </div>
+
+</footer>
+
+<!-- =====================================================
+     ADDED: JAVASCRIPT ENHANCEMENTS (nothing above changed)
+     3D card tilt + glare, scroll reveal, entrance sequence,
+     magnetic buttons, click ripple, scroll progress bar,
+     smart navbar, active link highlight, cursor glow,
+     floating icons, smooth page transitions.
+     ===================================================== -->
+<script>
+(function () {
+    'use strict';
+
+    var reduce = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var canAnimate = typeof Element !== 'undefined' &&
+        typeof Element.prototype.animate === 'function';
+
+    function $all(sel, ctx) {
+        return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
+    }
+
+    function safe(fn) {
+        try { fn(); } catch (err) { /* an effect failing must never break the page */ }
+    }
+
+    var EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+    var nav = document.querySelector('nav');
+
+    /* ---------- 1. SCROLL PROGRESS BAR + NAVBAR STATE ---------- */
+    safe(function () {
+        var bar = document.createElement('div');
+        bar.setAttribute('aria-hidden', 'true');
+        bar.style.cssText =
+            'position:fixed;top:0;left:0;width:100%;height:3px;z-index:2000;' +
+            'pointer-events:none;transform-origin:0 50%;transform:scaleX(0);' +
+            'background:linear-gradient(90deg,#0874e8,#7038d8,#ffe600);';
+        document.body.appendChild(bar);
+
+        if (nav) {
+            nav.style.transition = 'box-shadow .3s ease, backdrop-filter .3s ease';
+        }
+
+        var ticking = false;
+        function update() {
+            ticking = false;
+            var doc = document.documentElement;
+            var max = doc.scrollHeight - window.innerHeight;
+            var p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+            bar.style.transform = 'scaleX(' + p + ')';
+            if (nav) {
+                var scrolled = window.pageYOffset > 60;
+                nav.style.boxShadow = scrolled ? '0 8px 24px rgba(0,0,0,0.25)' : '';
+                nav.style.webkitBackdropFilter = scrolled ? 'blur(8px)' : '';
+                nav.style.backdropFilter = scrolled ? 'blur(8px)' : '';
+            }
+        }
+        window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    });
+
+    /* ---------- 2. PAGE-LOAD ENTRANCE SEQUENCE ---------- */
+    safe(function () {
+        if (reduce || !canAnimate) return;
+
+        var headerItems = $all('header .mits-logo, header h2, header h3, header .red, header .green, header .naac');
+        headerItems.forEach(function (el, i) {
+            el.animate(
+                [{ opacity: 0, transform: 'translateY(-16px)' },
+                 { opacity: 1, transform: 'translateY(0)' }],
+                { duration: 700, delay: i * 90, easing: EASE_OUT, fill: 'backwards' }
+            );
+        });
+
+        if (nav) {
+            nav.animate([{ opacity: 0 }, { opacity: 1 }],
+                { duration: 600, delay: 450, easing: 'ease-out', fill: 'backwards' });
+        }
+
+        var small = document.querySelector('.small-title');
+        var h1 = document.querySelector('main h1');
+        var sub = document.querySelector('.subtitle');
+        var base = 550;
+
+        if (small) {
+            small.animate(
+                [{ opacity: 0, transform: 'translateY(14px)' },
+                 { opacity: 1, transform: 'translateY(0)' }],
+                { duration: 700, delay: base, easing: EASE_OUT, fill: 'backwards' });
+        }
+        if (h1) {
+            h1.animate(
+                [{ opacity: 0, transform: 'translateY(26px) scale(0.96)', filter: 'blur(10px)' },
+                 { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }],
+                { duration: 900, delay: base + 120, easing: EASE_OUT, fill: 'backwards' });
+        }
+        if (sub) {
+            sub.animate(
+                [{ opacity: 0, transform: 'translateY(18px)' },
+                 { opacity: 1, transform: 'translateY(0)' }],
+                { duration: 800, delay: base + 300, easing: EASE_OUT, fill: 'backwards' });
+        }
+
+        $all('.cards .card').forEach(function (card, i) {
+            card.animate(
+                [{ opacity: 0, transform: 'perspective(900px) translateY(60px) rotateX(16deg) scale(0.94)' },
+                 { opacity: 1, transform: 'perspective(900px) translateY(0) rotateX(0deg) scale(1)' }],
+                { duration: 1000, delay: base + 480 + i * 170, easing: EASE_OUT, fill: 'backwards' });
+        });
+    });
+
+    /* ---------- 3. SCROLL REVEAL FOR CONTENT SECTIONS + FOOTER ---------- */
+    safe(function () {
+        if (reduce || !canAnimate || !('IntersectionObserver' in window)) return;
+
+        var targets = $all('.section').concat($all('footer'));
+        targets.forEach(function (el) {
+            el.style.opacity = '0';
+            el.style.transform = 'perspective(900px) translateY(50px) rotateX(8deg) scale(0.97)';
+        });
+
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                io.unobserve(el);
+
+                el.style.opacity = '';
+                el.style.transform = '';
+                el.animate(
+                    [{ opacity: 0, transform: 'perspective(900px) translateY(50px) rotateX(8deg) scale(0.97)' },
+                     { opacity: 1, transform: 'perspective(900px) translateY(0) rotateX(0deg) scale(1)' }],
+                    { duration: 900, easing: EASE_OUT, fill: 'backwards' });
+
+                $all('h2, p, b, .socials a', el).forEach(function (child, i) {
+                    child.animate(
+                        [{ opacity: 0, transform: 'translateY(18px)' },
+                         { opacity: 1, transform: 'translateY(0)' }],
+                        { duration: 700, delay: 180 + i * 90, easing: EASE_OUT, fill: 'backwards' });
+                });
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        targets.forEach(function (el) { io.observe(el); });
+    });
+
+    /* ---------- 4. 3D TILT + GLARE ON CARDS (mouse / trackpad only) ---------- */
+    safe(function () {
+        if (reduce || !fine) return;
+
+        $all('.card').forEach(function (card) {
+            var icon = card.querySelector('.icon');
+            var glare = document.createElement('div');
+            glare.setAttribute('aria-hidden', 'true');
+            glare.style.cssText =
+                'position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;' +
+                'pointer-events:none;opacity:0;transition:opacity .3s ease;';
+            card.appendChild(glare);
+            card.style.position = 'relative';
+            card.style.transformStyle = 'preserve-3d';
+
+            var rect = null, pos = { x: 0.5, y: 0.5 }, raf = null, resetTimer = null;
+
+            function paint() {
+                raf = null;
+                var rx = (0.5 - pos.y) * 12;
+                var ry = (pos.x - 0.5) * 14;
+                card.style.transform =
+                    'perspective(900px) translateY(-8px) rotateX(' + rx.toFixed(2) +
+                    'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+                glare.style.background =
+                    'radial-gradient(circle at ' + (pos.x * 100).toFixed(1) + '% ' +
+                    (pos.y * 100).toFixed(1) + '%, rgba(255,255,255,0.5), rgba(255,255,255,0) 55%)';
+            }
+
+            card.addEventListener('pointerenter', function (e) {
+                if (e.pointerType === 'touch') return;
+                clearTimeout(resetTimer);
+                rect = card.getBoundingClientRect();
+                card.style.transition = 'transform .12s ease-out, box-shadow .3s ease';
+                glare.style.opacity = '1';
+                if (icon) {
+                    icon.style.transition = 'translate .3s ease';
+                    icon.style.translate = '0 0 45px';
+                }
+            });
+
+            card.addEventListener('pointermove', function (e) {
+                if (e.pointerType === 'touch' || !rect) return;
+                pos.x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                pos.y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+                if (!raf) raf = requestAnimationFrame(paint);
+            });
+
+            card.addEventListener('pointerleave', function () {
+                if (raf) { cancelAnimationFrame(raf); raf = null; }
+                card.style.transition = 'transform .6s ' + EASE_OUT + ', box-shadow .3s ease';
+                card.style.transform = '';
+                glare.style.opacity = '0';
+                if (icon) icon.style.translate = '';
+                resetTimer = setTimeout(function () { card.style.transition = ''; }, 650);
+            });
+        });
+    });
+
+    /* ---------- 5. MAGNETIC BUTTONS / SOCIALS + CLICK RIPPLE ---------- */
+    safe(function () {
+        function magnet(el, strength, scale) {
+            el.addEventListener('pointermove', function (e) {
+                if (e.pointerType === 'touch') return;
+                var r = el.getBoundingClientRect();
+                var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+                var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+                el.style.transform =
+                    'translate(' + (dx * strength).toFixed(2) + 'px,' +
+                    (dy * strength).toFixed(2) + 'px) scale(' + scale + ')';
+            });
+            el.addEventListener('pointerleave', function () {
+                el.style.transform = '';
+            });
+        }
+
+        if (!reduce && fine) {
+            $all('.btn').forEach(function (b) { magnet(b, 10, 1.02); });
+            $all('.socials a').forEach(function (a) { magnet(a, 8, 1.1); });
+            $all('nav a').forEach(function (a) { magnet(a, 4, 1); });
+        }
+
+        if (!canAnimate) return;
+        $all('.btn').forEach(function (btn) {
+            btn.style.position = 'relative';
+            btn.style.overflow = 'hidden';
+            btn.addEventListener('pointerdown', function (e) {
+                var r = btn.getBoundingClientRect();
+                var size = Math.max(r.width, r.height) * 2;
+                var ripple = document.createElement('span');
+                ripple.setAttribute('aria-hidden', 'true');
+                ripple.style.cssText =
+                    'position:absolute;border-radius:50%;pointer-events:none;' +
+                    'background:rgba(255,255,255,0.45);' +
+                    'width:' + size + 'px;height:' + size + 'px;' +
+                    'left:' + (e.clientX - r.left - size / 2) + 'px;' +
+                    'top:' + (e.clientY - r.top - size / 2) + 'px;';
+                btn.appendChild(ripple);
+                var a = ripple.animate(
+                    [{ transform: 'scale(0)', opacity: 0.6 },
+                     { transform: 'scale(1)', opacity: 0 }],
+                    { duration: 650, easing: 'ease-out' });
+                a.onfinish = function () { ripple.remove(); };
+            });
+        });
+    });
+
+    /* ---------- 6. FLOATING ICONS ---------- */
+    safe(function () {
+        if (reduce || !canAnimate) return;
+        $all('.icon').forEach(function (icon, i) {
+            icon.animate(
+                [{ transform: 'translateY(0)' },
+                 { transform: 'translateY(-7px)' },
+                 { transform: 'translateY(0)' }],
+                { duration: 3200 + i * 500, iterations: Infinity, easing: 'ease-in-out' });
+        });
+    });
+
+    /* ---------- 7. SOFT CURSOR GLOW (desktop only) ---------- */
+    safe(function () {
+        if (reduce || !fine) return;
+
+        var glow = document.createElement('div');
+        glow.setAttribute('aria-hidden', 'true');
+        glow.style.cssText =
+            'position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;' +
+            'border-radius:50%;pointer-events:none;z-index:1;opacity:0;' +
+            'transition:opacity .4s ease;will-change:transform;' +
+            'background:radial-gradient(circle, rgba(8,116,232,0.13), rgba(8,116,232,0) 65%);';
+        document.body.appendChild(glow);
+
+        var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+
+        function loop() {
+            cx += (tx - cx) * 0.12;
+            cy += (ty - cy) * 0.12;
+            glow.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+            if (Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+                requestAnimationFrame(loop);
+            } else {
+                running = false;
+            }
+        }
+
+        window.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch') return;
+            if (glow.style.opacity !== '1') {
+                cx = tx = e.clientX;
+                cy = ty = e.clientY;
+                glow.style.opacity = '1';
+            }
+            tx = e.clientX;
+            ty = e.clientY;
+            if (!running) { running = true; requestAnimationFrame(loop); }
+        }, { passive: true });
+
+        document.documentElement.addEventListener('mouseleave', function () {
+            glow.style.opacity = '0';
+        });
+    });
+
+    /* ---------- 8. ACTIVE NAV LINK HIGHLIGHT ---------- */
+    safe(function () {
+        if (!nav || !('IntersectionObserver' in window)) return;
+
+        var links = $all('nav a[href^="#"]');
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href')] = a; });
+
+        function setActive(id) {
+            links.forEach(function (a) {
+                var on = a.getAttribute('href') === '#' + id;
+                a.style.color = on ? '#ffe600' : '';
+                a.style.textDecoration = on ? 'underline' : '';
+                a.style.textUnderlineOffset = on ? '8px' : '';
+                a.style.textDecorationThickness = on ? '2px' : '';
+            });
+        }
+
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && map['#' + entry.target.id]) {
+                    setActive(entry.target.id);
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+        ['home', 'clubs', 'events', 'about'].forEach(function (id) {
+            var s = document.getElementById(id);
+            if (s) spy.observe(s);
+        });
+    });
+
+    /* ---------- 9. SMOOTH ANCHOR SCROLL (offset for sticky navbar) ---------- */
+    safe(function () {
+        $all('a[href^="#"]').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                var hash = a.getAttribute('href');
+                if (!hash || hash.length < 2) return;
+                var target = document.querySelector(hash);
+                if (!target) return;
+                e.preventDefault();
+                var offset = nav ? nav.offsetHeight + 12 : 0;
+                var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+                if (window.history && history.pushState) history.pushState(null, '', hash);
+            });
+        });
+    });
+
+    /* ---------- 10. SMOOTH PAGE TRANSITION WHEN OPENING OTHER PAGES ---------- */
+    safe(function () {
+        if (reduce || !canAnimate) return;
+
+        document.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button !== 0 ||
+                e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            var a = e.target.closest ? e.target.closest('a') : null;
+            if (!a || !a.getAttribute('href')) return;
+            if (a.target === '_blank' || a.hasAttribute('download')) return;
+            if (a.getAttribute('href').charAt(0) === '#') return;
+            if (a.protocol !== location.protocol || a.host !== location.host) return;
+
+            e.preventDefault();
+            var dest = a.href;
+            document.body.animate(
+                [{ opacity: 1, transform: 'scale(1)' },
+                 { opacity: 0, transform: 'scale(0.985)' }],
+                { duration: 280, easing: 'ease-in', fill: 'forwards' });
+            setTimeout(function () { window.location.href = dest; }, 290);
+        });
+
+        // Coming back with the browser Back button: undo the fade-out.
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted && document.body.getAnimations) {
+                document.body.getAnimations().forEach(function (an) { an.cancel(); });
+            }
+        });
+    });
+})();
+</script>
+
+</body>
+</html>

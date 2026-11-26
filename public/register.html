@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Registration | MITS Club Portal</title><link rel="icon" href="/images/mits-logo.jpeg">
+<link rel="stylesheet" href="/css/dash.css">
+<style>body{background:linear-gradient(#0b1220cc,#0b1220cc),url(/images/campus.jpeg) center/cover fixed;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+.box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.box img{width:70px;height:70px;border-radius:50%;background:#fff;display:block;margin:0 auto 10px}.box h1{text-align:center;font-size:21px;margin-bottom:4px}.box .muted{text-align:center;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}a{color:var(--gold)}</style></head>
+<body><div class="box"><img src="/images/mits-logo.jpeg" alt="MITS"><h1>Student Registration</h1><p class="muted">MITS Gwalior Club Portal</p>
+<form id="f"><label>Full name</label><input id="name" required minlength="2"><label>Enrollment number</label><input id="loginId" required minlength="4">
+<label>Email</label><input id="email" type="email" required><div class="two"><div><label>Branch</label><input id="branch" placeholder="CSE"></div><div><label>Year</label><select id="year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div></div>
+<label>Password (8+ chars, letter + number)</label><input id="password" type="password" required minlength="8" autocomplete="new-password">
+<p id="err" class="muted" style="color:#fca5a5;text-align:left"></p><button class="btn pri" style="width:100%;padding:12px" id="go">Create account</button></form>
+<p class="muted" style="margin-top:14px">Already registered? <a href="/student_login.html">Log in</a></p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/config.js"></script><script src="/js/app.js"></script>
+<script>$('#f').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#err').textContent='';
+try{
+ const v=Object.fromEntries(['name','loginId','email','branch','year','password'].map(k=>[k,$('#'+k).value.trim()]));
+ if(v.password.length<8||!/[A-Za-z]/.test(v.password)||!/\d/.test(v.password))throw new Error('Password needs 8+ characters with a letter and a number');
+ const taken=await sb.rpc('email_for_login',{p_login_id:v.loginId}); if(taken.data)throw new Error('This enrollment number is already registered');
+ const {data,error}=await sb.auth.signUp({email:v.email,password:v.password,options:{data:{name:v.name,login_id:v.loginId,branch:v.branch,year:v.year}}});
+ if(error)throw new Error(/already registered/i.test(error.message)?'This email is already registered':error.message);
+ if(!data.session){toast('Account created! Check your email to confirm, then log in.');}else{await sb.auth.signOut();toast('Account created! Redirecting to login...');}
+ setTimeout(()=>location.href='/student_login.html',2200);
+}catch(x){$('#err').textContent=x.message;$('#go').disabled=false}}</script></body></html>

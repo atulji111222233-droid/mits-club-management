@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login - College Club Portal</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    color:#12477d;
+}
+
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.55),
+            rgba(255,255,255,0.65)
+        ),
+        url("images/campus.jpeg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+
+/* ================= COLLEGE HEADER ================= */
+
+.college-header{
+
+    min-height:170px;
+
+    background:rgba(255,255,255,0.96);
+
+    display:flex;
+
+    align-items:center;
+
+    padding:15px 45px;
+
+}
+
+.mits-logo{
+
+    width:180px;
+    height:120px;
+
+    object-fit:contain;
+
+}
+
+.college-info{
+
+    flex:1;
+
+    margin-left:0;
+    text-align:center;
+
+}
+
+.college-info h1{
+
+    color:#173f8f;
+
+    font-size:20px;
+
+    margin-bottom:8px;
+
+}
+
+.college-info h3{
+
+    color:#e53333;
+
+    font-size:15px;
+
+    margin-bottom:7px;
+
+}
+
+.college-info p{
+
+    color:#239447;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+
+}
+
+.naac-text{
+
+    color:#df3030;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+.naac-logo{
+
+    width:220px;
+    height:180px;
+
+    object-fit:contain;
+
+}
+
+
+/* ================= LOGIN AREA ================= */
+
+.login-area{
+
+    min-height:calc(100vh - 170px);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:50px 20px;
+
+}
+
+
+/* ================= LOGIN CARD ================= */
+
+.login-card{
+
+    width:450px;
+
+    max-width:100%;
+
+    background:rgba(255,255,255,0.95);
+
+    border:1px solid #c7e1f4;
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:
+        0 10px 35px rgba(0,70,130,0.25);
+
+    text-align:center;
+
+}
+
+
+/* ================= ICON ================= */
+
+.login-icon{
+
+    width:85px;
+
+    height:85px;
+
+    margin:0 auto 20px;
+
+    border-radius:50%;
+
+    background:#dff2ff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:40px;
+
+}
+
+
+/* ================= HEADING ================= */
+
+.login-card h2{
+
+    color:#063f7c;
+
+    font-size:30px;
+
+    margin-bottom:10px;
+
+}
+
+.login-description{
+
+    color:#53779a;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+    margin-bottom:28px;
+
+}
+
+
+/* ================= INPUT ================= */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:18px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    height:58px;
+
+    border:2px solid #d4e6f3;
+
+    border-radius:10px;
+
+    padding:0 45px;
+
+    outline:none;
+
+    font-size:16px;
+
+}
+
+.input-box input:focus{
+
+    border-color:#087ee7;
+
+}
+
+.input-icon{
+
+    position:absolute;
+
+    left:16px;
+
+    top:18px;
+
+}
+
+.eye{
+
+    position:absolute;
+
+    right:16px;
+
+    top:18px;
+
+    cursor:pointer;
+
+}
+
+
+/* ================= LOGIN BUTTON ================= */
+
+.login-button{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#087ee7;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+.login-button:hover{
+
+    background:#056bc5;
+
+}
+
+
+/* ================= FORGOT PASSWORD ================= */
+
+.forgot{
+
+    display:block;
+
+    margin:20px auto 0;
+
+    color:#0875cc;
+
+    background:none;
+
+    border:none;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.forgot:hover{
+
+    text-decoration:underline;
+
+}
+
+
+/* ================= RESET PASSWORD ================= */
+
+.reset-card{
+
+    display:none;
+
+    width:450px;
+
+    max-width:100%;
+
+    background:rgba(255,255,255,0.97);
+
+    border:1px solid #c7e1f4;
+
+    border-radius:22px;
+
+    padding:40px;
+
+    box-shadow:
+        0 10px 35px rgba(0,70,130,0.25);
+
+    text-align:center;
+
+}
+
+.reset-card h2{
+
+    color:#063f7c;
+
+    font-size:28px;
+
+    margin-bottom:10px;
+
+}
+
+.reset-description{
+
+    color:#53779a;
+
+    font-size:16px;
+
+    line-height:1.5;
+
+    margin-bottom:25px;
+
+}
+
+.reset-button{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#087ee7;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:5px;
+
+}
+
+.reset-button:hover{
+
+    background:#056bc5;
+
+}
+
+.back-login{
+
+    display:block;
+
+    margin-top:18px;
+
+    color:#0875cc;
+
+    background:none;
+
+    border:none;
+
+    width:100%;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .college-header{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:20px;
+
+    }
+
+    .college-info{
+
+        margin:15px 0;
+
+    }
+
+    .mits-logo{
+
+        width: 120px;
+        height:90px;
+
+    }
+
+    .naac-logo{
+
+        width: 230px;
+        height:130px;
+
+    }
+
+    .college-info h1{
+
+        font-size:15px;
+
+    }
+
+    .college-info h3,
+    .college-info p,
+    .naac-text{
+
+        font-size:11px;
+
+    }
+
+    .login-area{
+
+        min-height:auto;
+
+        padding:40px 15px;
+
+    }
+
+    .login-card,
+    .reset-card{
+
+        padding:30px 22px;
+
+    }
+
+}
+
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/config.js"></script></head>
+
+
+<body>
+
+
+<!-- ================= COLLEGE HEADER ================= -->
+
+<header class="college-header">
+
+    <img
+        src="images/mits-logo.jpeg"
+        class="mits-logo"
+        alt="MITS Logo"
+    >
+
+    <div class="college-info">
+
+        <h1>
+            MADHAV INSTITUTE OF TECHNOLOGY &amp; SCIENCE,
+            GWALIOR (M.P.), INDIA
+        </h1>
+
+        <h3>
+            Deemed to be University
+        </h3>
+
+        <p>
+            (Declared Under Distinct Category By Ministry Of Education,
+            Government Of India)
+        </p>
+
+        <div class="naac-text">
+            NAAC ACCREDITED WITH A++ GRADE
+        </div>
+
+    </div>
+
+    <img
+        src="images/naac.png"
+        class="naac-logo"
+        alt="NAAC"
+    >
+
+</header>
+
+
+
+<!-- ================= LOGIN AREA ================= -->
+
+<main class="login-area">
+
+
+    <!-- ================= ADMIN LOGIN CARD ================= -->
+
+    <div class="login-card" id="loginCard">
+
+        <div class="login-icon">
+            🛡️
+        </div>
+
+        <h2>
+            Admin Login
+        </h2>
+
+        <p class="login-description">
+
+            Login to manage the College Club Portal.
+
+        </p>
+
+
+        <!-- ADMIN ID -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+                ✉️
+            </span>
+
+            <input
+                type="text"
+                id="adminId"
+                placeholder="Admin ID / Email ID"
+            >
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+                🔒
+            </span>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <span
+                class="eye"
+                onclick="showPassword()"
+            >
+                👁
+            </span>
+
+        </div>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <button
+            class="login-button"
+            onclick="login()"
+        >
+
+            Login →
+
+        </button>
+
+
+        <!-- FORGOT PASSWORD -->
+
+        <button
+            type="button"
+            class="forgot"
+            onclick="forgotPassword()"
+        >
+
+            Forgot Password?
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ================= RESET PASSWORD CARD ================= -->
+
+    <div
+        class="reset-card"
+        id="resetCard"
+    >
+
+        <div class="login-icon">
+            🔑
+        </div>
+
+        <h2>
+            Forgot Password?
+        </h2>
+
+        <p class="reset-description">
+
+            Enter your Admin ID or Email ID to reset
+            your password.
+
+        </p>
+
+
+        <!-- ADMIN ID -->
+
+        <div class="input-box">
+
+            <span class="input-icon">
+                ✉️
+            </span>
+
+            <input
+                type="text"
+                id="resetId"
+                placeholder="Admin ID / Email ID"
+            >
+
+        </div>
+
+
+        <!-- OTP -->
+
+        <div
+            class="input-box"
+            id="otpBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+                🔢
+            </span>
+
+            <input
+                type="text"
+                id="otp"
+                placeholder="Enter OTP"
+            >
+
+        </div>
+
+
+        <!-- NEW PASSWORD -->
+
+        <div
+            class="input-box"
+            id="newPasswordBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+                🔒
+            </span>
+
+            <input
+                type="password"
+                id="newPassword"
+                placeholder="New Password"
+            >
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div
+            class="input-box"
+            id="confirmPasswordBox"
+            style="display:none;"
+        >
+
+            <span class="input-icon">
+                🔒
+            </span>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm New Password"
+            >
+
+        </div>
+
+
+        <!-- RESET BUTTON -->
+
+        <button
+            class="reset-button"
+            id="resetButton"
+            onclick="sendOTP()"
+        >
+
+            Send OTP
+
+        </button>
+
+
+        <!-- BACK -->
+
+        <button
+            type="button"
+            class="back-login"
+            onclick="backToLogin()"
+        >
+
+            ← Back to Login
+
+        </button>
+
+    </div>
+
+</main>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* ================= SHOW PASSWORD ================= */
+
+function showPassword(){
+
+    let password =
+        document.getElementById("password");
+
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }
+
+    else{
+
+        password.type = "password";
+
+    }
+
+}
+
+
+
+/* ================= ADMIN LOGIN ================= */
+
+async function login(){
+    const idv=document.getElementById("adminId").value.trim(), pw=document.getElementById("password").value;
+    if(!idv||!pw){alert("Please enter Admin ID and Password.");return;}
+    const btn=document.querySelector(".login-button"); if(btn) btn.disabled=true;
+    try{
+        let email=idv;
+        if(!idv.includes("@")){
+            const r=await sb.rpc("email_for_login",{p_login_id:idv});
+            if(r.error) throw r.error; if(!r.data) throw new Error("Invalid ID or password"); email=r.data;
+        }
+        const {data,error}=await sb.auth.signInWithPassword({email:email,password:pw});
+        if(error) throw new Error(error.message==="Invalid login credentials"?"Invalid ID or password":error.message);
+        const pr=await sb.from("profiles").select("role").eq("id",data.user.id).single();
+        if(pr.error||!pr.data){await sb.auth.signOut();throw new Error("Profile not found. Please contact the Main Admin.");}
+        if(("admin"==="student")!==(pr.data.role==="student")){await sb.auth.signOut();throw new Error("Invalid ID or password");}
+        localStorage.setItem("lastRole",pr.data.role);
+        location.href={student:"/student.html",admin:"/admin.html",club_admin:"/clubadmin.html"}[pr.data.role];
+    }catch(e){ alert(e.message==="Failed to fetch"?"Cannot reach Supabase. Check internet / config.js":e.message); if(btn) btn.disabled=false; }
+}
+
+/* ================= OPEN FORGOT PASSWORD ================= */
+
+function forgotPassword(){
+    alert("To reset your password, contact the Main Admin of the Club Portal.");
+}
+
+function sendOTP(){
+
+    let resetId =
+        document.getElementById("resetId").value.trim();
+
+
+    if(resetId === ""){
+
+        alert(
+            "Please enter your Admin ID or Email ID."
+        );
+
+        return;
+
+    }
+
+
+    /*
+    DEMO OTP
+
+    Real OTP will require backend/email service.
+    */
+
+    alert(
+        "Demo OTP generated: 123456"
+    );
+
+
+    document.getElementById("otpBox").style.display =
+        "block";
+
+
+    document.getElementById("resetButton").innerText =
+        "Verify OTP";
+
+
+    document.getElementById("resetButton").onclick =
+        verifyOTP;
+
+}
+
+
+
+/* ================= VERIFY OTP ================= */
+
+function verifyOTP(){
+
+    let otp =
+        document.getElementById("otp").value.trim();
+
+
+    if(otp === ""){
+
+        alert(
+            "Please enter OTP."
+        );
+
+        return;
+
+    }
+
+
+    if(otp !== "123456"){
+
+        alert(
+            "Incorrect OTP. Please try again."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "OTP verified successfully."
+    );
+
+
+    document.getElementById("newPasswordBox").style.display =
+        "block";
+
+
+    document.getElementById("confirmPasswordBox").style.display =
+        "block";
+
+
+    document.getElementById("resetButton").innerText =
+        "Reset Password";
+
+
+    document.getElementById("resetButton").onclick =
+        resetPassword;
+
+}
+
+
+
+/* ================= RESET PASSWORD ================= */
+
+function resetPassword(){
+
+    let newPassword =
+        document.getElementById("newPassword").value;
+
+    let confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    if(newPassword === "" || confirmPassword === ""){
+
+        alert(
+            "Please enter both password fields."
+        );
+
+        return;
+
+    }
+
+
+    if(newPassword !== confirmPassword){
+
+        alert(
+            "Passwords do not match."
+        );
+
+        return;
+
+    }
+
+
+    if(newPassword.length < 6){
+
+        alert(
+            "Password must contain at least 6 characters."
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Password reset successfully!"
+    );
+
+
+    backToLogin();
+
+}
+
+
+
+/* ================= BACK TO LOGIN ================= */
+
+function backToLogin(){
+
+    document.getElementById("resetCard").style.display =
+        "none";
+
+    document.getElementById("loginCard").style.display =
+        "block";
+
+
+    /* Clear reset fields */
+
+    document.getElementById("resetId").value = "";
+
+    document.getElementById("otp").value = "";
+
+    document.getElementById("newPassword").value = "";
+
+    document.getElementById("confirmPassword").value = "";
+
+
+    document.getElementById("otpBox").style.display =
+        "none";
+
+    document.getElementById("newPasswordBox").style.display =
+        "none";
+
+    document.getElementById("confirmPasswordBox").style.display =
+        "none";
+
+
+    document.getElementById("resetButton").innerText =
+        "Send OTP";
+
+    document.getElementById("resetButton").onclick =
+        sendOTP;
+
+}
+
+</script>
+
+
+<!-- ================= PREMIUM JS EFFECTS (ADDED) ================= -->
+
+<script>
+(function () {
+"use strict";
+
+/* Only runs once, and never runs for people who prefer reduced motion */
+if (window.__premiumFX) return;
+window.__premiumFX = true;
+if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+var root = document.documentElement;
+var EASE = "cubic-bezier(.22,1,.36,1)";
+
+function $(s, r) { return (r || document).querySelector(s); }
+function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+/* Web Animations helper: fill "backwards" keeps the start pose during delays
+   and hands control back to the page's own styles when finished. */
+function anim(el, kf, opt) {
+    if (!el || !el.animate) return null;
+    return el.animate(kf, Object.assign({ duration: 800, easing: EASE, fill: "backwards" }, opt));
+}
+
+/* ---------- Injected helper styles (your own CSS is untouched) ---------- */
+var st = document.createElement("style");
+st.textContent =
+    "body::before{will-change:transform;transform:translate3d(var(--fx-x,0px),var(--fx-y,0px),0) scale(1.08)}" +
+    ".fx-dot,.fx-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0}" +
+    ".fx-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#087ee7;transition:opacity .3s}" +
+    ".fx-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(8,126,231,.55);" +
+    "transition:opacity .3s,width .35s,height .35s,margin .35s,background .35s,border-color .35s}" +
+    ".fx-ring.on{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(8,126,231,.08);border-color:rgba(8,126,231,.85)}" +
+    ".fx-show{opacity:1}" +
+    ".fx-glare{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s}" +
+    ".fx-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);" +
+    "background:linear-gradient(90deg,#087ee7,#23c4ff);z-index:9998;pointer-events:none}" +
+    ".fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none}";
+document.head.appendChild(st);
+
+var header = $(".college-header");
+var cards = $$(".login-card, .reset-card");
+var loginCard = $("#loginCard");
+var resetCard = $("#resetCard");
+
+/* ---------- Shared animation state (single rAF loop, runs only when needed) ---------- */
+var mx = 0, my = 0, cx = 0, cy = 0, sy = 0, csy = 0;
+var tx = -100, ty = -100, rx = -100, ry = -100;
+var raf = 0, dot = null, ring = null;
+
+var depth = [];
+if (fine) {
+    $$(".mits-logo").forEach(function (e) { depth.push({ el: e, k: 12 }); });
+    $$(".naac-logo").forEach(function (e) { depth.push({ el: e, k: 10 }); });
+    $$(".college-info").forEach(function (e) { depth.push({ el: e, k: 4 }); });
+    $$(".login-icon").forEach(function (e) { depth.push({ el: e, k: -10 }); });
+}
+
+function loop() {
+    raf = 0;
+    cx += (mx - cx) * 0.07;
+    cy += (my - cy) * 0.07;
+    csy += (sy - csy) * 0.12;
+
+    root.style.setProperty("--fx-x", (-cx * 14).toFixed(2) + "px");
+    root.style.setProperty("--fx-y", (-cy * 14 - csy * 0.05).toFixed(2) + "px");
+
+    for (var i = 0; i < depth.length; i++) {
+        depth[i].el.style.translate = (cx * depth[i].k).toFixed(2) + "px " + (cy * depth[i].k).toFixed(2) + "px";
+    }
+
+    if (ring) {
+        rx += (tx - rx) * 0.18;
+        ry += (ty - ry) * 0.18;
+        ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+    }
+
+    if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.002 ||
+        Math.abs(sy - csy) > 0.2 ||
+        Math.abs(tx - rx) + Math.abs(ty - ry) > 0.3) {
+        raf = requestAnimationFrame(loop);
+    }
+}
+function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+
+/* ---------- Scroll: progress bar + background parallax ---------- */
+var bar = document.createElement("div");
+bar.className = "fx-bar";
+document.body.appendChild(bar);
+
+function onScroll() {
+    sy = window.pageYOffset || root.scrollTop || 0;
+    var max = root.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, sy / max) : 0) + ")";
+    kick();
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Custom cursor + mouse position (mouse devices only) ---------- */
+if (fine) {
+    dot = document.createElement("div");
+    dot.className = "fx-dot";
+    ring = document.createElement("div");
+    ring.className = "fx-ring";
+    document.body.appendChild(ring);
+    document.body.appendChild(dot);
+
+    document.addEventListener("pointermove", function (e) {
+        if (e.pointerType && e.pointerType !== "mouse") return;
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+        tx = e.clientX;
+        ty = e.clientY;
+        dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+        dot.classList.add("fx-show");
+        ring.classList.add("fx-show");
+        var hot = e.target && e.target.closest && e.target.closest("button, input, .eye, a");
+        ring.classList.toggle("on", !!hot);
+        kick();
+    }, { passive: true });
+
+    root.addEventListener("mouseleave", function () {
+        dot.classList.remove("fx-show");
+        ring.classList.remove("fx-show");
+    });
+}
+
+/* ---------- Page entrance sequence ---------- */
+function enterCard(card, delay) {
+    anim(card, [
+        { opacity: 0, transform: "translateY(46px) scale(.96)" },
+        { opacity: 1, transform: "translateY(0) scale(1)" }
+    ], { duration: 950, delay: delay });
+
+    var kids = Array.prototype.slice.call(card.children).filter(function (c) {
+        return !c.classList.contains("fx-glare");
+    });
+    kids.forEach(function (k, i) {
+        anim(k, [
+            { opacity: 0, transform: "translateY(18px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 700, delay: delay + 160 + i * 70 });
+    });
+}
+
+if (header) {
+    anim(header, [
+        { opacity: 0, transform: "translateY(-40px)" },
+        { opacity: 1, transform: "translateY(0)" }
+    ], { duration: 900 });
+
+    $$(".mits-logo, .naac-logo", header).forEach(function (img, i) {
+        anim(img, [
+            { opacity: 0, transform: "scale(.8)", filter: "blur(8px)" },
+            { opacity: 1, transform: "scale(1)", filter: "blur(0)" }
+        ], { duration: 900, delay: 250 + i * 120 });
+    });
+
+    $$(".college-info > *", header).forEach(function (el, i) {
+        anim(el, [
+            { opacity: 0, transform: "translateY(16px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 700, delay: 350 + i * 90 });
+    });
+}
+
+/* Cards: animate now if on screen, otherwise reveal when scrolled into view */
+cards.forEach(function (card) {
+    if (getComputedStyle(card).display === "none") return;
+    var top = card.getBoundingClientRect().top;
+    if (top > window.innerHeight * 0.9 && "IntersectionObserver" in window) {
+        card.style.opacity = "0";
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) {
+                io.disconnect();
+                card.style.opacity = "";
+                enterCard(card, 0);
+            }
+        }, { threshold: 0.12 });
+        io.observe(card);
+    } else {
+        enterCard(card, 450);
+    }
+});
+
+/* ---------- Floating + glow on the card icons and header logos ---------- */
+$$(".login-icon").forEach(function (icon, i) {
+    anim(icon, [
+        { transform: "translateY(0)" },
+        { transform: "translateY(-8px)" },
+        { transform: "translateY(0)" }
+    ], { duration: 4200 + i * 600, iterations: Infinity, easing: "ease-in-out", fill: "none" });
+
+    anim(icon, [
+        { boxShadow: "0 0 0 rgba(8,126,231,0)" },
+        { boxShadow: "0 0 30px rgba(8,126,231,.35)" },
+        { boxShadow: "0 0 0 rgba(8,126,231,0)" }
+    ], { duration: 3600, iterations: Infinity, easing: "ease-in-out", fill: "none" });
+});
+
+$$(".mits-logo, .naac-logo").forEach(function (logo, i) {
+    anim(logo, [
+        { transform: "translateY(0)" },
+        { transform: "translateY(-4px)" },
+        { transform: "translateY(0)" }
+    ], { duration: 5200 + i * 700, iterations: Infinity, easing: "ease-in-out", fill: "none", delay: 1200 });
+
+    if (fine) {
+        logo.style.transition = "scale .5s " + EASE + ", filter .5s";
+        logo.addEventListener("pointerenter", function () {
+            logo.style.scale = "1.06";
+            logo.style.filter = "drop-shadow(0 8px 14px rgba(8,70,130,.28))";
+        });
+        logo.addEventListener("pointerleave", function () {
+            logo.style.scale = "";
+            logo.style.filter = "";
+        });
+    }
+});
+
+/* ---------- 3D tilt + glare on cards ---------- */
+if (fine) {
+    cards.forEach(function (card) {
+        var glare = document.createElement("div");
+        glare.className = "fx-glare";
+        card.appendChild(glare);
+        if (getComputedStyle(card).position === "static") card.style.position = "relative";
+        card.style.willChange = "transform";
+        card.style.transition = "transform .6s " + EASE + ", box-shadow .6s " + EASE;
+
+        card.addEventListener("pointermove", function (e) {
+            var r = card.getBoundingClientRect();
+            var px = (e.clientX - r.left) / r.width;
+            var py = (e.clientY - r.top) / r.height;
+            card.style.transition = "transform .1s linear, box-shadow .4s " + EASE;
+            card.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * 8).toFixed(2) +
+                "deg) rotateY(" + ((px - 0.5) * 10).toFixed(2) + "deg) scale(1.01)";
+            card.style.boxShadow = "0 24px 55px rgba(0,70,130,.34)";
+            glare.style.opacity = "1";
+            glare.style.background = "radial-gradient(420px circle at " + (px * 100).toFixed(1) + "% " +
+                (py * 100).toFixed(1) + "%, rgba(255,255,255,.5), rgba(8,126,231,.05) 40%, transparent 65%)";
+        });
+
+        card.addEventListener("pointerleave", function () {
+            card.style.transition = "transform .6s " + EASE + ", box-shadow .6s " + EASE;
+            card.style.transform = "";
+            card.style.boxShadow = "";
+            glare.style.opacity = "0";
+        });
+    });
+}
+
+/* ---------- Magnetic buttons + premium hover ---------- */
+function magnet(el, strength, glow) {
+    el.style.transition = "translate .25s " + EASE + ", scale .35s " + EASE + ", box-shadow .35s, background .25s";
+    el.addEventListener("pointerenter", function () {
+        el.style.scale = "1.03";
+        if (glow) el.style.boxShadow = "0 12px 28px rgba(8,126,231,.42)";
+    });
+    el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * strength;
+        var dy = (e.clientY - (r.top + r.height / 2)) * strength;
+        el.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px";
+    });
+    el.addEventListener("pointerleave", function () {
+        el.style.translate = "";
+        el.style.scale = "";
+        el.style.boxShadow = "";
+    });
+}
+if (fine) {
+    $$(".login-button, .reset-button").forEach(function (b) { magnet(b, 0.12, true); });
+    $$(".forgot, .back-login, .eye").forEach(function (b) { magnet(b, 0.3, false); });
+}
+
+/* ---------- Click ripple on the main buttons ---------- */
+$$(".login-button, .reset-button").forEach(function (btn) {
+    btn.style.position = "relative";
+    btn.style.overflow = "hidden";
+    btn.addEventListener("pointerdown", function (e) {
+        var r = btn.getBoundingClientRect();
+        var size = Math.max(r.width, r.height) * 2;
+        var s = document.createElement("span");
+        s.className = "fx-ripple";
+        s.style.width = s.style.height = size + "px";
+        s.style.left = (e.clientX - r.left - size / 2) + "px";
+        s.style.top = (e.clientY - r.top - size / 2) + "px";
+        btn.appendChild(s);
+        var a = anim(s, [
+            { transform: "scale(0)", opacity: 0.55 },
+            { transform: "scale(1)", opacity: 0 }
+        ], { duration: 650, easing: "ease-out", fill: "forwards" });
+        if (a) a.onfinish = function () { s.remove(); }; else s.remove();
+    });
+});
+
+/* ---------- Input focus glow ---------- */
+$$("input").forEach(function (input) {
+    var icon = input.parentNode && input.parentNode.querySelector(".input-icon");
+    input.style.transition = "border-color .25s, box-shadow .35s " + EASE;
+    if (icon) icon.style.transition = "transform .35s " + EASE;
+    input.addEventListener("focus", function () {
+        input.style.boxShadow = "0 0 0 4px rgba(8,126,231,.14), 0 8px 22px rgba(8,126,231,.18)";
+        if (icon) icon.style.transform = "scale(1.2)";
+    });
+    input.addEventListener("blur", function () {
+        input.style.boxShadow = "";
+        if (icon) icon.style.transform = "";
+    });
+});
+
+/* ---------- Smooth transitions when the page swaps sections ---------- */
+var shown = new WeakMap();
+$$(".login-card, .reset-card, #resetCard .input-box").forEach(function (el) {
+    shown.set(el, getComputedStyle(el).display !== "none");
+});
+
+if ("MutationObserver" in window) {
+    new MutationObserver(function (list) {
+        list.forEach(function (m) {
+            var el = m.target;
+            if (!shown.has(el)) return;
+            var d = el.style.display;
+            if (d === "") return;
+            var now = d !== "none";
+            if (now && !shown.get(el)) {
+                if (el.classList.contains("login-card") || el.classList.contains("reset-card")) {
+                    enterCard(el, 0);
+                } else {
+                    anim(el, [
+                        { opacity: 0, transform: "translateY(-14px) scale(.98)" },
+                        { opacity: 1, transform: "translateY(0) scale(1)" }
+                    ], { duration: 600 });
+                }
+            }
+            shown.set(el, now);
+        });
+    }).observe($(".login-area") || document.body, {
+        attributes: true,
+        attributeFilter: ["style"],
+        subtree: true
+    });
+}
+
+/* ---------- Shake feedback on empty submissions (runs after your own handlers) ---------- */
+function shake(el) {
+    anim(el, [
+        { transform: "translateX(0)" }, { transform: "translateX(-10px)" },
+        { transform: "translateX(9px)" }, { transform: "translateX(-6px)" },
+        { transform: "translateX(4px)" }, { transform: "translateX(0)" }
+    ], { duration: 480, easing: "ease-out", fill: "none" });
+}
+
+var loginBtn = $(".login-button");
+if (loginBtn) {
+    loginBtn.addEventListener("click", function () {
+        var a = $("#adminId"), p = $("#password");
+        if (a && p && (a.value.trim() === "" || p.value.trim() === "")) shake(loginCard);
+    });
+}
+
+var resetBtn = $("#resetButton");
+if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+        var r = $("#resetId");
+        if (r && r.value.trim() === "") shake(resetCard);
+    });
+}
+
+})();
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Dashboard | MITS Club Portal</title><link rel="icon" href="/images/mits-logo.jpeg">
+<link rel="stylesheet" href="/css/dash.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/config.js"></script><script src="/js/app.js"></script><script src="/js/supa.js"></script></head>
+<body><div class="spin"></div>
+<script>
+dashboard({role:'student',who:u=>['STUDENT',u.name],nav:[
+{id:'dash',label:'Dashboard',async render(el,u){
+  const [m,r,a]=await Promise.all([api('/my/memberships'),api('/my/registrations'),api('/announcements')]);
+  el.innerHTML=statCards([['Clubs joined',m.filter(x=>x.status==='approved').length],['Pending applications',m.filter(x=>x.status==='pending').length],['Event registrations',r.length],['Announcements',a.length]])+
+  panel('Latest announcements',a.slice(0,4).map(x=>`<div class="note"><b>${esc(x.title)}</b> <small>${esc(x.club_name||'MITS')} · ${fmtDate(x.created_at)}</small>${esc(x.message)}</div>`).join('')||'<p class="empty"><b>📢</b>No announcements yet.</p>');}},
+
+{id:'clubs',label:'Browse Clubs',async render(el,u,reload){
+  const [clubs,mine]=await Promise.all([api('/clubs'),api('/my/memberships')]);
+  const st=id=>mine.find(x=>x.club_id===id)?.status;
+  const cats=[...new Set(clubs.map(c=>c.category))];
+  el.innerHTML=`<div class="panel"><div class="tools"><input id="q" placeholder="Search clubs..."><select id="cat"><option value="">All categories</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div><div class="grid" id="g"></div></div>`;
+  const draw=()=>{
+    const q=$('#q',el).value.toLowerCase(),cat=$('#cat',el).value;
+    const list=clubs.filter(c=>(!cat||c.category===cat)&&(c.name+c.description).toLowerCase().includes(q));
+    $('#g',el).innerHTML=list.map(c=>{const s=st(c.id);return `<div class="club"><div class="img" style="${c.image?`background-image:url('${esc(c.image)}')`:''}">${esc(c.category)}</div><div class="body"><h3>${esc(c.name)}</h3><p>${esc(c.description).slice(0,110)}</p><span class="muted">${c.members} members · ${c.fee?'₹'+c.fee:'Free'}</span><div><button class="btn" data-d="${c.id}">Details</button>${s&&s!=='rejected'?pill(s):`<button class="btn pri" data-j="${c.id}">${s==='rejected'?'Re-apply':'Apply to join'}</button>`}</div></div></div>`}).join('')||'<div class="empty" style="grid-column:1/-1"><b>🔍</b>No clubs match your search.</div>';
+    $('#g',el).querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const c=clubs.find(x=>x.id==b.dataset.d);modal(`<h2>${esc(c.name)}</h2><p class="muted" style="margin-bottom:10px">${esc(c.category)} · ${c.members} members · ${c.fee?'₹'+c.fee:'Free'}</p><p style="margin-bottom:10px">${esc(c.description||'No description available.')}</p><p class="muted">Club admin: ${esc(c.admin_name||'Not assigned yet')}</p>`)});
+    $('#g',el).querySelectorAll('[data-j]').forEach(b=>b.onclick=async()=>{b.disabled=true;if(await act(()=>api(`/clubs/${b.dataset.j}/join`,{method:'POST'}),'Application sent!'))reload();else b.disabled=false});
+  };
+  $('#q',el).oninput=draw;$('#cat',el).onchange=draw;draw();}},
+
+{id:'events',label:'Upcoming Events',async render(el,u,reload){
+  const [rows,mine]=await Promise.all([api('/events'),api('/my/registrations')]);
+  const reg=id=>mine.find(x=>x.event_id===id)?.status;
+  el.innerHTML=panel('Events','');
+  el.firstChild.appendChild(table({rows,filter:{k:'club_name',l:'clubs'},empty:'No events scheduled yet.',cols:[{k:'title',l:'Event'},{k:'club_name',l:'Club'},{k:'date',l:'Date',html:r=>fmtDate(r.date)},{k:'location',l:'Location'},{k:'fee',l:'Fee',html:r=>r.fee?'₹'+r.fee:'Free'},{k:'id',l:'Status',html:r=>reg(r.id)?pill(reg(r.id)):'—'}],
+   actions:r=>reg(r.id)?[]:[{l:'Register',cls:'pri',fn:async()=>{if(await act(()=>api(`/events/${r.id}/register`,{method:'POST'}),'Registered! Awaiting approval.'))reload()}}]}));}},
+
+{id:'myclubs',label:'My Clubs',async render(el){
+  const rows=await api('/my/memberships');el.innerHTML=panel('My club applications','');
+  el.firstChild.appendChild(table({rows,filter:{k:'status',l:'statuses'},empty:"You haven't applied to any club yet. Browse clubs to get started!",cols:[{k:'club_name',l:'Club'},{k:'category',l:'Category'},{k:'status',l:'Status',html:r=>pill(r.status)},{k:'created_at',l:'Applied',html:r=>fmtDate(r.created_at)}]}));}},
+
+{id:'myevents',label:'My Events',async render(el){
+  const rows=await api('/my/registrations');el.innerHTML=panel('My event registrations','');
+  el.firstChild.appendChild(table({rows,empty:"You haven't registered for any events yet.",cols:[{k:'event_title',l:'Event'},{k:'club_name',l:'Club'},{k:'event_date',l:'Date',html:r=>fmtDate(r.event_date)},{k:'location',l:'Location'},{k:'status',l:'Status',html:r=>pill(r.status)}]}));}},
+
+{id:'ann',label:'Notifications',async render(el){
+  const [a,n]=await Promise.all([api('/announcements'),api('/notifications')]);
+  el.innerHTML=panel('Notifications',n.map(x=>`<div class="note">${esc(x.text)}<small>${fmtDate(x.created_at)}</small></div>`).join('')||'<p class="empty"><b>🔔</b>No notifications yet.</p>')+
+   panel('Announcements',a.map(x=>`<div class="note"><b>${esc(x.title)}</b><small>${esc(x.club_name||'MITS')} · ${fmtDate(x.created_at)}</small>${esc(x.message)}</div>`).join('')||'<p class="empty"><b>📢</b>No announcements.</p>');}},
+
+{id:'profile',label:'My Profile',async render(el,u){
+  el.innerHTML=panel('Profile',`<form id="pf" style="max-width:460px"><label>Enrollment no.</label><input value="${esc(u.loginId)}" disabled><label>Email</label><input value="${esc(u.email)}" disabled>
+   <label>Name</label><input id="n" value="${esc(u.name)}" required><label>Branch</label><input id="b" value="${esc(u.branch)}"><label>Year</label><input id="y" value="${esc(u.year)}"><label>Phone</label><input id="p" value="${esc(u.phone)}">
+   <label>New password (optional)</label><input id="pw" type="password" autocomplete="new-password"><button class="btn pri">Save changes</button></form>`);
+  $('#pf',el).onsubmit=async e=>{e.preventDefault();const body={name:$('#n',el).value,branch:$('#b',el).value,year:$('#y',el).value,phone:$('#p',el).value};if($('#pw',el).value)body.password=$('#pw',el).value;
+   if(await act(()=>api('/me',{method:'PUT',body}),'Profile updated'))$('#pw',el).value=''};}}
+]});
+</script></body></html>

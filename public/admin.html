@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Main Admin | MITS Club Portal</title><link rel="icon" href="/images/mits-logo.jpeg">
+<link rel="stylesheet" href="/css/dash.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script><script src="/js/config.js"></script><script src="/js/app.js"></script><script src="/js/supa.js"></script></head>
+<body><div class="spin"></div>
+<script>
+const CATS=['General','Technical','Cultural','Creative','Sports','Professional'].map(c=>[c,c]);
+const reqActions=(url,reload)=>r=>r.status==='pending'?[{l:'Approve',cls:'ok',fn:async()=>{await act(()=>api(url+r.id,{method:'PUT',body:{status:'approved'}}),'Approved');reload()}},{l:'Reject',cls:'err',fn:async()=>{await act(()=>api(url+r.id,{method:'PUT',body:{status:'rejected'}}),'Rejected');reload()}}]:[];
+
+dashboard({role:'admin',who:u=>['MAIN ADMIN',u.name],nav:[
+{id:'dash',label:'Dashboard',async render(el){
+  const s=await api('/admin/stats'),max=Math.max(1,...s.perClub.map(c=>c.members));
+  el.innerHTML=statCards([['Students',s.students],['Clubs',s.clubs],['Club Admins',s.clubAdmins],['Events',s.events],['Pending Join Requests',s.pendingMemberships],['Pending Event Registrations',s.pendingRegistrations],['Announcements',s.announcements]])+
+  panel('Approved members per club',s.perClub.map(c=>`<div class="row"><span>${esc(c.name)}</span><div class="bar"><i style="width:${c.members/max*100}%"></i></div><b>${c.members}</b></div>`).join('')||'<p class="empty">No clubs yet.</p>');}},
+
+{id:'clubs',label:'Clubs',async render(el,u,reload){
+  const rows=await api('/clubs');
+  const f=[{n:'name',l:'Club name'},{n:'category',l:'Category',t:'select',opts:CATS},{n:'description',l:'Description',t:'textarea',req:false},{n:'fee',l:'Joining fee (₹)',t:'number'},{n:'image',l:'Club image',t:'image',req:false}];
+  const add=()=>formModal('Add club',f,{fee:0},async v=>{await api('/clubs',{method:'POST',body:v});toast('Club added');reload()});
+  el.innerHTML=panel('All clubs','','<button class="btn pri" id="add">+ Add club</button>');$('#add',el).onclick=add;
+  el.firstChild.appendChild(table({rows,filter:{k:'category',l:'categories'},empty:'No clubs yet. Add the first one!',
+   cols:[{k:'name',l:'Club'},{k:'category',l:'Category'},{k:'fee',l:'Fee',html:r=>'₹'+r.fee},{k:'members',l:'Members'},{k:'admin_name',l:'Club admin',html:r=>esc(r.admin_name||'— not assigned')}],
+   actions:r=>[{l:'Edit',fn:()=>formModal('Edit club',f,r,async v=>{await api('/clubs/'+r.id,{method:'PUT',body:v});toast('Club updated');reload()})},
+    {l:'Delete',cls:'err',fn:async()=>{if(await confirmBox(`Delete "${r.name}" with all its events and memberships?`)){await act(()=>api('/clubs/'+r.id,{method:'DELETE'}),'Club deleted');reload()}}}]}));}},
+
+{id:'cadmins',label:'Club Admins',async render(el,u,reload){
+  const [rows,clubs]=await Promise.all([api('/admin/club-admins'),api('/clubs')]);
+  const co=clubs.map(c=>[c.id,c.name]);
+  const add=()=>{if(!co.length)return toast('Create a club first','err');formModal('Create club admin',[{n:'name',l:'Full name'},{n:'email',l:'Email',t:'email'},{n:'loginId',l:'Login ID (e.g. coding_admin)'},{n:'password',l:'Password (8+ chars, letter + number)',t:'password'},{n:'clubId',l:'Club',t:'select',opts:co}],{},async v=>{await api('/admin/club-admins',{method:'POST',body:v});toast('Club admin created');reload()})};
+  el.innerHTML=panel('Club administrators','<p class="muted" style="margin-bottom:12px">Create a login for a club here. The club admin logs in from the Admin Login page and sees only their own club.</p>','<button class="btn pri" id="add">+ Create club admin</button>');$('#add',el).onclick=add;
+  el.firstChild.appendChild(table({rows,empty:'No club admins yet.',cols:[{k:'name',l:'Name'},{k:'login_id',l:'Login ID'},{k:'email',l:'Email'},{k:'club_name',l:'Club'}],
+   actions:r=>[{l:'Reassign',fn:()=>formModal('Reassign club admin',[{n:'clubId',l:'Club',t:'select',opts:co}],{clubId:r.club_id},async v=>{await api('/admin/club-admins/'+r.id,{method:'PUT',body:v});toast('Updated');reload()})},
+    {l:'Remove admin role',cls:'err',fn:async()=>{if(await confirmBox(`Remove ${r.name} as club admin? They become a normal student.`)){await act(()=>api('/admin/club-admins/'+r.id,{method:'DELETE'}),'Role removed');reload()}}}]}));}},
+
+{id:'students',label:'Students',async render(el,u,reload){
+  const rows=await api('/admin/students');el.innerHTML=panel('All students','');
+  el.firstChild.appendChild(table({rows,empty:'No students registered yet.',filter:{k:'branch',l:'branches'},cols:[{k:'name',l:'Name'},{k:'login_id',l:'Enrollment'},{k:'email',l:'Email'},{k:'branch',l:'Branch'},{k:'year',l:'Year'}],
+   actions:r=>[{l:'Delete',cls:'err',fn:async()=>{if(await confirmBox(`Delete student ${r.name} and all their records?`)){await act(()=>api('/admin/students/'+r.id,{method:'DELETE'}),'Student deleted');reload()}}}]}));}},
+
+{id:'joins',label:'Join Requests',async render(el,u,reload){
+  const rows=await api('/admin/memberships');el.innerHTML=panel('Club join requests','');
+  el.firstChild.appendChild(table({rows,filter:{k:'status',l:'statuses'},empty:'No join requests yet.',cols:[{k:'name',l:'Student'},{k:'login_id',l:'Enrollment'},{k:'club_name',l:'Club'},{k:'status',l:'Status',html:r=>pill(r.status)},{k:'created_at',l:'Applied',html:r=>fmtDate(r.created_at)}],actions:reqActions('/admin/memberships/',reload)}));}},
+
+{id:'regs',label:'Event Registrations',async render(el,u,reload){
+  const rows=await api('/admin/registrations');el.innerHTML=panel('Event registrations','');
+  el.firstChild.appendChild(table({rows,filter:{k:'status',l:'statuses'},empty:'No registrations yet.',cols:[{k:'name',l:'Student'},{k:'event_title',l:'Event'},{k:'club_name',l:'Club'},{k:'event_date',l:'Date',html:r=>fmtDate(r.event_date)},{k:'status',l:'Status',html:r=>pill(r.status)}],actions:reqActions('/admin/registrations/',reload)}));}},
+
+{id:'events',label:'Events',async render(el,u,reload){
+  const [rows,clubs]=await Promise.all([api('/events'),api('/clubs')]);const co=clubs.map(c=>[c.id,c.name]);
+  const f=[{n:'title',l:'Event title'},{n:'clubId',l:'Club',t:'select',opts:co},{n:'date',l:'Date',t:'date'},{n:'location',l:'Location'},{n:'fee',l:'Fee (₹)',t:'number'},{n:'description',l:'Description',t:'textarea',req:false}];
+  el.innerHTML=panel('All events','','<button class="btn pri" id="add">+ Add event</button>');
+  $('#add',el).onclick=()=>co.length?formModal('Add event',f,{fee:0},async v=>{await api('/admin/events',{method:'POST',body:v});toast('Event added');reload()}):toast('Create a club first','err');
+  el.firstChild.appendChild(table({rows,filter:{k:'club_name',l:'clubs'},empty:'No events yet.',cols:[{k:'title',l:'Event'},{k:'club_name',l:'Club'},{k:'date',l:'Date',html:r=>fmtDate(r.date)},{k:'location',l:'Location'},{k:'registered',l:'Approved regs'}],
+   actions:r=>[{l:'Edit',fn:()=>formModal('Edit event',f,{...r,clubId:r.club_id},async v=>{await api('/admin/events/'+r.id,{method:'PUT',body:v});toast('Event updated');reload()})},
+    {l:'Delete',cls:'err',fn:async()=>{if(await confirmBox(`Delete event "${r.title}"?`)){await act(()=>api('/admin/events/'+r.id,{method:'DELETE'}),'Event deleted');reload()}}}]}));}},
+
+{id:'ann',label:'Announcements',async render(el,u,reload){
+  const [rows,clubs]=await Promise.all([api('/admin/announcements'),api('/clubs')]);
+  const add=()=>formModal('New announcement',[{n:'clubId',l:'Audience',t:'select',opts:[['','Everyone (website-wide)'],...clubs.map(c=>[c.id,c.name+' members'])]},{n:'title',l:'Title'},{n:'message',l:'Message',t:'textarea'}],{},async v=>{await api('/admin/announcements',{method:'POST',body:v});toast('Published');reload()});
+  el.innerHTML=panel('Announcements & notices','','<button class="btn pri" id="add">+ New announcement</button>');$('#add',el).onclick=add;
+  el.firstChild.appendChild(table({rows,empty:'No announcements yet.',cols:[{k:'title',l:'Title'},{k:'club_name',l:'Audience',html:r=>esc(r.club_name||'Everyone')},{k:'message',l:'Message'},{k:'created_at',l:'Date',html:r=>fmtDate(r.created_at)}],
+   actions:r=>[{l:'Edit',fn:()=>formModal('Edit announcement',[{n:'title',l:'Title'},{n:'message',l:'Message',t:'textarea'}],r,async v=>{await api('/admin/announcements/'+r.id,{method:'PUT',body:v});toast('Updated');reload()})},
+    {l:'Delete',cls:'err',fn:async()=>{if(await confirmBox('Delete this announcement?')){await act(()=>api('/admin/announcements/'+r.id,{method:'DELETE'}),'Deleted');reload()}}}]}));}}
+]});
+</script></body></html>
